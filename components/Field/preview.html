@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=190 subtitle="Text input, mono input, select, error" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<title>Field</title><style>html,body{margin:0;background:var(--bg)}</style></head>
+<body>
+<div class="ks" style="padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+  <div class="ks-field"><label class="ks-label" for="f1">Name</label><input class="ks-input ks-input--mono" id="f1" value="edge-gw-01"><span class="ks-field__hint">Lowercase letters, numbers and hyphens.</span></div>
+  <div class="ks-field"><label class="ks-label" for="f2">Guest class</label><select class="ks-select" id="f2"><option>web-small</option><option>web-large</option></select><span class="ks-field__hint">Sets CPU, memory and disk.</span></div>
+  <div class="ks-field"><label class="ks-label" for="f3">Image</label><input class="ks-input ks-input--mono" id="f3" value="ubuntu-nobel" aria-invalid="true" aria-describedby="e3"><span class="ks-field__error" id="e3">No SwiftImage named ubuntu-nobel in this namespace.</span></div>
+</div>
+</body>
+</html>

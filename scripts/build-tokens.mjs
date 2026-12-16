@@ -2,7 +2,7 @@
 // With --check, exits 1 if tokens.css is out of date instead of writing it.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { ROOT, loadTokens, themes, rawColor } from './lib/tokens.mjs';
+import { ROOT, loadTokens, themes, rawColor, textVars } from './lib/tokens.mjs';
 
 const tok = loadTokens();
 const OUT = path.join(ROOT, 'tokens', 'tokens.css');
@@ -38,13 +38,14 @@ for (const th of ids.slice(1)) {
 }
 out.push(':root {');
 for (const fam of Object.keys(tok)) {
-  if (['name', 'version', 'color', 'type', 'shadow'].includes(fam)) continue;
+  if (['name', 'version', 'color', 'type'].includes(fam)) continue;
   if (!tok[fam] || !Array.isArray(tok[fam].tokens)) continue;
   for (const t of tok[fam].tokens) out.push(decl(t.name, t.value));
 }
-for (const t of tok.shadow?.tokens || []) out.push(decl(t.name, t.value));
 for (const [k, stack] of Object.entries(tok.type.families)) out.push(`  --font-${k}: ${stack};`);
 out.push('}', '');
+// Console and page styles as variables, for components/bundle.css. Slide styles stay classes only.
+out.push(textVars(tok), '');
 for (const g of tok.type.groups) {
   out.push(`/* ${g.name} */`);
   for (const s of g.styles) {

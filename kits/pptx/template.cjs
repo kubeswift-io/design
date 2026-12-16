@@ -6,7 +6,7 @@
 const pptxgen = require('pptxgenjs');
 const path = require('path');
 const fs = require('fs');
-const { L, D, markPng, gridPng, qrPng, SANS, MONO, g, X0, XW, XR, makeHelpers, write } = require('./lib.cjs');
+const { L, D, onField, markPng, gridPng, qrPng, SANS, MONO, g, X0, XW, XR, makeHelpers, write } = require('./lib.cjs');
 
 const DEFAULT_TALK = {
   event: 'Event name',
@@ -24,13 +24,13 @@ const PT = { display: 68, numeral: 90, section: 66, title: 32, subtitle: 19, bod
 
 async function build(VARIANT, OUT, TALK) {
 const P0 = VARIANT === 'dark' ? D : L;   // content slides
-const PN = D;                             // navy slides (title, section, closing) in both variants
+const PF = onField(P0);                   // azure slides (title, section, closing) in both variants
 const IMG = {
   grid: await gridPng(P0.bg, P0.grid),
-  markContent: await markPng(P0['brand-ink']),
-  markNavy: await markPng(PN['brand-ink']),
+  markContent: await markPng(P0.accent),
+  markField: await markPng(PF.mark),
   // dark modules on a white tile: inverted codes fail on some phone cameras
-  qr: await qrPng(TALK.url, PN.navy, L.surface),
+  qr: await qrPng(TALK.url, L.ink, L.surface),
 };
 
 const pres = new pptxgen();
@@ -47,27 +47,27 @@ const markContent = { image: { x: 11.30, y: 0.62, w: 0.26, h: 0.26, data: IMG.ma
 
 // ---- layouts: each one appears under Home > New Slide ----
 pres.defineSlideMaster({
-  title: 'KS Title', background: { color: PN.navy },
+  title: 'KS Title', background: { color: PF.bg },
   objects: [
-    { image: { x: X0, y: 0.833, w: 0.444, h: 0.444, data: IMG.markNavy } },
-    { placeholder: { options: { name: 'eyebrow', type: 'body', x: X0, y: 2.0, w: 7.6, h: 0.3, fontFace: MONO, fontSize: 13, color: PN.teal, charSpacing: 2.3, margin: 0, valign: 'middle' }, text: '' } },
-    { placeholder: { options: { name: 'title', type: 'title', x: X0, y: 2.4, w: 7.1, h: 2.1, fontFace: SANS, fontSize: PT.display - 14, bold: true, color: PN.ink, charSpacing: -2, margin: 0, valign: 'bottom', align: 'left', lineSpacingMultiple: 0.95 }, text: '' } },
-    { placeholder: { options: { name: 'subtitle', type: 'body', x: X0, y: 4.7, w: 7.4, h: 0.6, fontFace: SANS, fontSize: PT.subtitle, color: PN.muted, margin: 0, valign: 'top' }, text: '' } },
-    { placeholder: { options: { name: 'speaker', type: 'body', x: X0, y: 5.9, w: 7.4, h: 0.75, fontFace: SANS, fontSize: PT.body + 1, color: PN.ink, margin: 0, valign: 'top' }, text: '' } },
+    { image: { x: X0, y: 0.833, w: 0.444, h: 0.444, data: IMG.markField } },
+    { placeholder: { options: { name: 'eyebrow', type: 'body', x: X0, y: 2.0, w: 7.6, h: 0.3, fontFace: MONO, fontSize: 13, color: PF.accent, charSpacing: 2.3, margin: 0, valign: 'middle' }, text: '' } },
+    { placeholder: { options: { name: 'title', type: 'title', x: X0, y: 2.4, w: 7.1, h: 2.1, fontFace: SANS, fontSize: PT.display - 14, bold: true, color: PF.ink, charSpacing: -2, margin: 0, valign: 'bottom', align: 'left', lineSpacingMultiple: 0.95 }, text: '' } },
+    { placeholder: { options: { name: 'subtitle', type: 'body', x: X0, y: 4.7, w: 7.4, h: 0.6, fontFace: SANS, fontSize: PT.subtitle, color: PF.muted, margin: 0, valign: 'top' }, text: '' } },
+    { placeholder: { options: { name: 'speaker', type: 'body', x: X0, y: 5.9, w: 7.4, h: 0.75, fontFace: SANS, fontSize: PT.body + 1, color: PF.ink, margin: 0, valign: 'top' }, text: '' } },
   ],
 });
 pres.defineSlideMaster({
-  title: 'KS Section', background: { color: PN.navy },
+  title: 'KS Section', background: { color: PF.bg },
   objects: [
-    { image: { x: X0, y: 6.3, w: 0.33, h: 0.33, data: IMG.markNavy } },
-    { placeholder: { options: { name: 'number', type: 'body', x: X0, y: 2.0, w: 6, h: 1.45, fontFace: MONO, fontSize: PT.numeral, color: PN.teal, margin: 0, valign: 'middle' }, text: '' } },
-    { placeholder: { options: { name: 'title', type: 'title', x: X0, y: 3.55, w: XW, h: 1.2, fontFace: SANS, fontSize: PT.section, bold: true, color: PN.ink, charSpacing: -3, margin: 0, valign: 'middle', align: 'left' }, text: '' } },
+    { image: { x: X0, y: 6.3, w: 0.33, h: 0.33, data: IMG.markField } },
+    { placeholder: { options: { name: 'number', type: 'body', x: X0, y: 2.0, w: 6, h: 1.45, fontFace: MONO, fontSize: PT.numeral, color: PF.accent, margin: 0, valign: 'middle' }, text: '' } },
+    { placeholder: { options: { name: 'title', type: 'title', x: X0, y: 3.55, w: XW, h: 1.2, fontFace: SANS, fontSize: PT.section, bold: true, color: PF.ink, charSpacing: -3, margin: 0, valign: 'middle', align: 'left' }, text: '' } },
   ],
 });
 pres.defineSlideMaster({ title: 'KS Content', background: { data: IMG.grid }, objects: [markContent, eyebrowPh(P0), titlePh(P0), bodyPh(P0, 'body', X0, XW)] });
 pres.defineSlideMaster({ title: 'KS Two Columns', background: { data: IMG.grid }, objects: [markContent, eyebrowPh(P0), titlePh(P0), bodyPh(P0, 'left', X0, 5.5), bodyPh(P0, 'right', X0 + 6.17, 5.5)] });
 pres.defineSlideMaster({ title: 'KS Title Only', background: { data: IMG.grid }, objects: [markContent, eyebrowPh(P0), titlePh(P0)] });
-pres.defineSlideMaster({ title: 'KS Closing', background: { color: PN.navy }, objects: [{ image: { x: X0, y: 0.833, w: 0.444, h: 0.444, data: IMG.markNavy } }] });
+pres.defineSlideMaster({ title: 'KS Closing', background: { color: PF.bg }, objects: [{ image: { x: X0, y: 0.833, w: 0.444, h: 0.444, data: IMG.markField } }] });
 
 const { T, wordmark, header, node, arrow, mlabel, caption, rule, ann, curvedPointer, takeaway, code, hexMotif } = makeHelpers(pres, VARIANT);
 function slide(layout, notes) { const s = pres.addSlide({ masterName: layout }); if (notes) s.addNotes(notes); return s; }
@@ -76,10 +76,10 @@ const mono = (text, P) => ({ text, options: { fontFace: MONO, color: P.ink, font
 // =====================================================================
 // 1. Title
 {
-  const P = PN;
-  const s = slide('KS Title', 'Title slide. Navy in both themes, with the outlined hexagon bleeding off the right edge. Eyebrow: the event and date in mono caps. Title: sentence case, two lines at most. Subtitle: one line. Speaker: name, then role and organisation.');
+  const P = PF;
+  const s = slide('KS Title', 'Title slide. Azure in both decks, deeper in the dark one, with the outlined hexagon bleeding off the right edge. Eyebrow: the event and date in mono caps. Title: sentence case, two lines at most. Subtitle: one line. Speaker: name, then role and organisation.');
   hexMotif(s, P);
-  wordmark(s, P, 1.42, 0.8, 2.5, 0.5, 22, P.teal);
+  wordmark(s, P, 1.42, 0.8, 2.5, 0.5, 22);
   s.addText([TALK.event, TALK.date].filter(Boolean).join(' · ').toUpperCase(), { placeholder: 'eyebrow' });
   s.addText(TALK.title, { placeholder: 'title' });
   s.addText(TALK.subtitle, { placeholder: 'subtitle' });
@@ -115,11 +115,11 @@ const mono = (text, P) => ({ text, options: { fontFace: MONO, color: P.ink, font
 // =====================================================================
 // 3. Section divider
 {
-  const P = PN;
-  const s = slide('KS Section', 'Section divider: navy in both themes. The number is mono teal and matches the eyebrows of the slides that follow (01 · LABEL).');
+  const P = PF;
+  const s = slide('KS Section', 'Section divider: azure in both decks. The number is mono citron and matches the eyebrows of the slides that follow (01 · LABEL).');
   s.addText('01', { placeholder: 'number' });
   s.addText('Section title', { placeholder: 'title' });
-  wordmark(s, P, X0 + 0.45, 6.27, 2.5, 0.4, 16, P.teal);
+  wordmark(s, P, X0 + 0.45, 6.27, 2.5, 0.4, 16);
 }
 
 // =====================================================================
@@ -172,10 +172,10 @@ const mono = (text, P) => ({ text, options: { fontFace: MONO, color: P.ink, font
 // 6. Diagram
 {
   const P = P0;
-  const s = slide('KS Title Only', 'Diagram slide. Copy nodes, arrows and annotations from the diagram kit (KubeSwift-Diagram-Kit). Fill says ownership: tint-teal KubeSwift, tint-blue Kubernetes or another project, accent fill for the one convergence point, outline for neutral resources. Snap edges to the grid.');
+  const s = slide('KS Title Only', 'Diagram slide. Copy nodes, arrows and annotations from the diagram kit (KubeSwift-Diagram-Kit). Fill says ownership: accent-soft for KubeSwift, raised for Kubernetes or another project, accent for the one convergence point, outline for neutral resources. Snap edges to the grid.');
   header(s, P, '02 · ARCHITECTURE', 'Diagrams stay editable shapes');
   const y = g(9), h = g(3), w = g(8);
-  const nodes = [['Flux', 'blue', 'applies manifests'], ['Kubernetes API', 'strong', 'SwiftGuest'], ['controller-manager', 'teal', 'reconciles guests'], ['launcher Pod', 'none', 'Cloud Hypervisor']];
+  const nodes = [['Flux', 'external', 'applies manifests'], ['Kubernetes API', 'hub', 'SwiftGuest'], ['controller-manager', 'own', 'reconciles guests'], ['launcher Pod', 'none', 'Cloud Hypervisor']];
   nodes.forEach(([t, k, sub], i) => {
     const x = X0 + i * g(9);
     node(s, P, x, y, w, h, t, { kind: k, sub, tsize: 15 });
@@ -249,14 +249,14 @@ const mono = (text, P) => ({ text, options: { fontFace: MONO, color: P.ink, font
 // =====================================================================
 // 10. Closing
 {
-  const P = PN;
-  const s = slide('KS Closing', 'Closing slide: navy in both themes. Three takeaways, the links in mono, and a QR code for the slides or the repository. The QR is generated from talk.json (url); regenerate rather than pasting a new image.');
-  wordmark(s, P, 1.42, 0.8, 2.5, 0.5, 22, P.teal);
-  T(s, 'TAKEAWAYS', { x: X0, y: 1.9, w: 7, h: 0.3, fontFace: MONO, fontSize: 13, color: P.teal, charSpacing: 2.3, valign: 'middle', objectName: 'Closing eyebrow' });
+  const P = PF;
+  const s = slide('KS Closing', 'Closing slide: azure in both decks. Three takeaways, the links in mono, and a QR code for the slides or the repository. The QR is generated from talk.json (url); regenerate rather than pasting a new image.');
+  wordmark(s, P, 1.42, 0.8, 2.5, 0.5, 22);
+  T(s, 'TAKEAWAYS', { x: X0, y: 1.9, w: 7, h: 0.3, fontFace: MONO, fontSize: 13, color: P.accent, charSpacing: 2.3, valign: 'middle', objectName: 'Closing eyebrow' });
   const tk = ['Say each takeaway as one sentence.', 'Three, in the order the talk made them.', 'Each points back to a slide they saw.'];
   tk.forEach((t, i) => {
     const y = 2.4 + i * 0.9;
-    T(s, String(i + 1).padStart(2, '0'), { x: X0, y, w: 0.8, h: 0.7, fontFace: MONO, fontSize: 24, color: P.teal, valign: 'middle', objectName: `Takeaway number ${i + 1}` });
+    T(s, String(i + 1).padStart(2, '0'), { x: X0, y, w: 0.8, h: 0.7, fontFace: MONO, fontSize: 24, color: P.accent, valign: 'middle', objectName: `Takeaway number ${i + 1}` });
     T(s, t, { x: X0 + 0.95, y, w: 6.9, h: 0.7, fontSize: 20, bold: true, color: P.ink, valign: 'middle', objectName: `Takeaway ${i + 1}` });
   });
   rule(s, P, X0, 5.35, 7.85, false);
@@ -265,7 +265,7 @@ const mono = (text, P) => ({ text, options: { fontFace: MONO, color: P.ink, font
     { x: X0, y: 6.55, w: 7.85, h: 0.4, fontSize: PT.body, valign: 'middle', objectName: 'Speaker' });
   const qx = 9.55, qy = 2.0, qs = 2.95;
   s.addImage({ data: IMG.qr, x: qx, y: qy, w: qs, h: qs, altText: `QR code: ${TALK.url}` });
-  T(s, 'SLIDES AND CODE', { x: qx, y: qy + qs + 0.2, w: qs, h: 0.3, fontFace: MONO, fontSize: 12, color: P.teal, charSpacing: 2, align: 'center', valign: 'middle', objectName: 'QR label' });
+  T(s, 'SLIDES AND CODE', { x: qx, y: qy + qs + 0.2, w: qs, h: 0.3, fontFace: MONO, fontSize: 12, color: P.accent, charSpacing: 2, align: 'center', valign: 'middle', objectName: 'QR label' });
   T(s, TALK.url.replace(/^https?:\/\//, ''), { x: qx - 0.4, y: qy + qs + 0.55, w: qs + 0.8, h: 0.3, fontFace: MONO, fontSize: 11, color: P.muted, align: 'center', valign: 'middle', objectName: 'QR url' });
 }
 

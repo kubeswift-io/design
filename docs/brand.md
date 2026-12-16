@@ -1,6 +1,8 @@
 # KubeSwift brand book
 
-KubeSwift is Kubernetes-native VM orchestration on Cloud Hypervisor: VMs as first-class CRDs. This system covers the logo, colour, type, the blueprint grid, the diagram language and the slide components used in KubeSwift talks, docs and project pages. Light and dark are equal themes; every slide deck ships in both.
+KubeSwift is Kubernetes-native VM orchestration on Cloud Hypervisor: VMs as first-class CRDs. This system covers the logo, colour, type, the components of the console, docs and project pages, the diagram language and the slide kits. Light and dark are equal themes; every slide deck ships in both.
+
+One shape runs through it: the chevron carved out of the mark. In the console it marks work under way and cuts the Phases bar in the direction of the work. On slides it is the motif.
 
 ## Voice
 
@@ -25,22 +27,33 @@ Real titles from the decks that set the tone:
 
 ## Colour
 
-The palette comes from the mark. Four brand colours, then semantic tokens that switch per theme.
+The palette is azure and citron on a slate neutral. Azure is the brand and the one accent, in both themes. Citron is the highlight. Everything else is neutral or a state.
 
-- `azure` is the everyday ink of the mark and wordmark on light grounds.
-- `teal` is the speed accent. Use it for the Swift half of the wordmark on dark, tag fills, the highlighted line of code, the chevron motif and section numerals on navy. Never as a large fill. Never as text on a light ground: it is 1.67:1 on `mist`. Where teal must be text on light, use `teal-text`.
-- `navy` is the dark ground of title, section and closing slides, and of code panels.
-- `mist` is the light ground.
+- `azure` (#1A43AA) and `azure-light` (#91B1FA) are the same hue for light and dark grounds. `azure-deep` is for large areas in a dark deck.
+- `citron` (#DCE351) marks one thing at a time: the prompt, the key value in a code panel, a section numeral, "Swift" and the chevron motif on azure. Never a state, never a button, never text on a light ground.
+- The slate ramp (`slate-50` to `slate-975`) carries the azure hue at very low strength. There is no navy, no pure grey and no pure black.
 
-Paint with the semantic tokens, never with the four brand colours directly:
+Paint with the semantic tokens, never with the ramp or the brand colours directly:
 
-- Page: `bg`, cards and panels `surface`, large dark bands `slab`.
-- Text: `ink` for headings and primary text, `sub` for body copy and subtitles, `muted` for captions. Every one holds 4.5:1 on `bg`, `surface`, `tint-teal` and `tint-blue` in both themes. `faint` exists because the brand pages use it; it misses 4.5:1 on light, so do not use it for text a reader needs.
-- Labels, eyebrows, annotations and stat numbers: `accent` (azure on light, teal on dark).
-- Text on a teal fill is always `on-speed` (navy). Never white on teal: 1.81:1.
-- Lines: `stroke` for diagram borders and arrows, `rule` for decorative dividers only (below 3:1, never an input border), `grid` for the blueprint grid.
-- Focus: a 2px solid `focus` ring with a 2px offset.
-- Status: phase chips use the five `status-*` pairs (success, info, warning, danger, neutral), never the brand colours. The phase-to-status map is in [status.md](status.md).
+- Grounds: `bg` (page), `side` (sidebar), `surface` (cards, inputs, tables), `inner` (a well inside a surface), `head` (table heads), `hover`, `raised` (tracks, tags).
+- Text: `ink` for headings and primary text, `sub` for body copy, `muted` for labels and captions. All three read on every ground above, in both themes.
+- Lines: `line` divides and is decorative. `line-strong` outlines anything a person can operate.
+- Accent: `accent` for the one main action, the current item and slide eyebrows, with `on-accent` text. `accent-soft` for selected rows and finished phases. `accent-line` for focus and the active tab. `link` for links.
+- Brand ground: `field` for title, section and closing slides and hero bands. On it, `on-field` for headings, `field-sub` for supporting copy, `signal` for the highlight.
+- Highlight: `signal`, with `on-signal` text.
+- Code: `code`, `code-bar`, `code-ink`, `code-name` (YAML keys), `code-key` (the prompt and the key value), `code-muted`.
+- States: `ok`, `info`, `warn`, `danger` and `idle` as text and shapes, each with a `-bg` ground except `idle`; the `status-*` fills are for badges.
+
+The role names are the ones Beskar7 and VirtRigaud use, so a console component moves between the projects by changing its class prefix. `field` and its companions, `grid` and `code-name` are KubeSwift's own.
+
+Focus is a solid 2px ring in `accent-line` with a 2px offset.
+
+## Status
+
+- Every state has a shape, a colour and a word. A disc is running or ready, a chevron is work under way, a triangle is waiting or partly healthy, a diamond is failed, a ring is stopped, three dashes are unknown.
+- The word is the phase exactly as the API writes it.
+- Work under way is a quiet teal (`info`), apart from both azure and the green of running. Teal has no other use.
+- Azure and citron are never states. The phase map is in [Status](status.md).
 
 ## Type
 
@@ -52,20 +65,30 @@ Three families, each with one job.
 
 Fonts are self-hosted under [`fonts/`](../fonts/), each with its OFL licence. Do not load them from a CDN on pages that may run offline or air-gapped. Install the three families before presenting a PowerPoint export, or the deck falls back to system fonts and reflows.
 
-Slide styles (`slide-*`) are sized for a 1920 x 1080 canvas; in PowerPoint at 13.333 in wide, divide px by 2 for points (64px title = 32pt). Web styles (`web-*`) come from the brand pages; the two mono web styles are under 12px, so set 12px on new pages.
+Console, docs and page styles: `display` once per page at most, `h1` to `h3`, `body-lg` for leads, `body` for running text, `label` for tables, buttons and tabs, `overline` for table heads and section labels, `mono` for everything a machine reads. Nothing is set below 12px.
+
+Slide styles (`slide-*`) are sized for a 1920 x 1080 canvas; in PowerPoint at 13.333 in wide, divide px by 2 for points (64px title = 32pt).
 
 ## Grid, spacing and shape
 
-- Content slides sit on the **blueprint grid**: `grid` lines every 48px (`space-48`) over `bg`. Snap node edges and region boundaries to it. Title, section and closing slides are plain `navy` with no grid.
+Console, docs and pages:
+
+- Space from the scale: 4, 8, 12, 16, 24, 32, 48, 64, 96. `space-24` inside a card and between cards, `space-96` between sections.
+- Corners: `radius-sm` (3px) on badges and inline code, `radius-base` (6px) on controls, cards, tables and diagram nodes, `radius-lg` (10px) on dialogs and slide code panels. `radius-full` only for toggles and avatars, never buttons.
+- There are no shadows and no gradients. Separate surfaces with a `line` border and a change of ground.
+- Motion is short (120 and 180ms) and stops when the reader asks for reduced motion.
+
+Slides:
+
+- Content slides sit on the **blueprint grid**: `grid` lines every 48px (`space-48`) over `bg`. Snap node edges and region boundaries to it. Title, section and closing slides are plain `field` with no grid.
 - Slide padding: `slide-pad-top` 96px, `slide-pad-x` 120px, `slide-pad-bottom` 72px.
-- Gaps: `space-12` inside a group, `space-28` between columns, `space-64` between regions.
-- Corners: `radius-node` (6px) for nodes, tags and frames. Larger radii (`radius-panel`, `radius-card`) only for code panels and web cards.
-- Borders do the work shadows do elsewhere. Nodes are outlined at `stroke-node` (3px); column headers sit under a `stroke-rule` (2px) rule in `ink`; rows are separated by `stroke-hair` in `rule`. Slides use no shadows.
+- Gaps: `space-12` inside a group, `space-32` between columns, `space-64` between regions.
+- Nodes are outlined at `stroke-node` (3px); column headers sit under a `stroke-rule` (2px) rule in `ink`; rows are separated by `stroke-hair` in `line`.
 
 ## Motifs
 
-- **The carved chevron** is the brand's atom: the forward cut inside the mark. Pulled out and repeated it becomes the loading and progress motif ([`chevron-stream.svg`](../assets/motifs/chevron-stream.svg)) and the `ChevronLoader` component. Teal on dark, azure on light.
-- **The outlined hexagon** on title slides: the mark drawn as two offset outlines in teal at partial opacity with a dashed `rule` crosshair, bleeding off the right edge ([`hexagon-outline.svg`](../assets/motifs/hexagon-outline.svg)). Title slides only.
+- **The carved chevron** is the brand's atom: the forward cut inside the mark. Pulled out and repeated it becomes the loading and progress motif ([`chevron-stream.svg`](../assets/motifs/chevron-stream.svg)) and the `ChevronLoader` component. Citron on azure, azure on light grounds.
+- **The outlined hexagon** on title slides: the mark drawn as two offset outlines in citron at partial opacity with a dashed `field-line` crosshair, bleeding off the right edge ([`hexagon-outline.svg`](../assets/motifs/hexagon-outline.svg)). Title slides only.
 - **The blueprint grid** behind content slides ([`blueprint-grid-light.svg`](../assets/motifs/blueprint-grid-light.svg), [`blueprint-grid-dark.svg`](../assets/motifs/blueprint-grid-dark.svg)).
 
 Use one motif per surface, never behind text. Do not use filled hexagon tiles or tessellations: that is the Kairos visual language, and KubeSwift stays line-based.
@@ -73,38 +96,42 @@ Use one motif per surface, never behind text. Do not use filled hexagon tiles or
 ## Logo
 
 - The mark is a regular hexagon with a chevron carved out as negative space. It is one ink and never traps a second colour.
-- Lockups: horizontal and stacked, light and dark, in [`assets/logos/`](../assets/logos/). On light: mark and wordmark in `azure`. On dark: mark and "Kube" in white, "Swift" in `teal`.
+- Lockups: horizontal and stacked, in [`assets/logos/`](../assets/logos/). On light: mark and "Swift" in `azure`, "Kube" in `slate-900`. On dark: mark and "Swift" in `azure-light`, "Kube" in `slate-100`. On azure (`-field`): mark and "Kube" in white, "Swift" in `citron`.
+- The app icon is the mark in citron on an azure tile (`kubeswift-icon.svg`). Use it for favicons, avatars and stickers.
 - The wordmark is one word, "Kube" at 400 and "Swift" at 700, tracking `-0.02em`. The heavier half marks the speed half of the name.
 - Clear space: at least the height of the carved chevron on every side. Minimum height 24px on screen for the horizontal lockup, 16px for the mark alone.
 - Single-ink contexts use `kubeswift-mark-black.svg` (`mark-black`) or `kubeswift-mark-white.svg`.
-- Never recolour the mark outside these inks, outline it, rotate it, put it on teal, or place it over the grid or the hexagon motif.
+- Never recolour the mark outside these inks, outline it, rotate it, put it on citron, or place it over the grid or the hexagon motif.
 
 ## Diagrams
 
-Architecture diagrams are the most used part of this system. The fill of a node says who owns it; the full rules are in [Diagrams](diagrams.md). In short: `tint-teal` for KubeSwift, `tint-blue` for Kubernetes and external systems, `accent-fill` for the API or runtime everything converges on, outline only for neutral resources, dashed for groups and in-progress states, `hand` annotations in `accent` for the speaker's asides.
+Architecture diagrams are the most used part of this system. The fill and border of a node say who owns it; the full rules are in [Diagrams](diagrams.md). In short: `accent-soft` with an `accent-line` border for KubeSwift, `raised` for Kubernetes and external systems, `accent` for the API or runtime everything converges on, outline only for neutral resources, dashed for groups and in-progress states, `hand` annotations in `accent` for the speaker's asides.
 
 ## Slides
 
 - Every deck ships in two versions, light and dark, from the same source. Diagrams stay editable shapes in both, never pictures. Start from the [talk template](../kits/pptx/) and copy diagram shapes from the kit beside it.
-- Structure: title slide (navy, outlined hexagon), section dividers (navy, `slide-numeral` in teal), content slides on the grid, closing slide (navy, takeaways, links, QR).
+- Structure: title slide (`field`, outlined hexagon), section dividers (`field`, `slide-numeral` in `signal`), content slides on the grid, closing slide (`field`, takeaways, links, QR).
 - Content slide header: `slide-eyebrow` in `accent` as `NN · LABEL`, then `slide-title` in `ink`, top-left, the same position on every slide. The logo sits top-right at 26px.
-- A takeaway line closes a slide when it needs one: a `rule` above, `slide-body` at 700 in `ink`.
-- Code panels: 10 to 14 lines, line numbers in `code-muted`, the one line that matters highlighted with `code-highlight` and its value in `code-value`.
+- A takeaway line closes a slide when it needs one: a `line` rule above, `slide-body` at 700 in `ink`.
+- Code panels: 10 to 14 lines, line numbers in `code-muted`, the one line that matters highlighted with `code-highlight` and its value in `code-key`.
 
 ## Charts
 
 - A chart with one series draws it in `accent`; its title or label names it, so it needs no legend. Small multiples of different metrics (the console's sparklines) are one series each and all use `accent`.
-- Status colours are reserved for state. A series that is just a metric never wears `status-*`; a series that means good or bad (an error rate, pass and fail) wears them and nothing else in that chart does.
-- Marks sit on `surface`; grid lines and baselines use `rule`; values and labels use `ink`, `sub` or `muted`, never the series colour.
+- Status colours are reserved for state. A series that is just a metric never wears them; a series that means good or bad (an error rate, pass and fail) wears `ok`, `warn` or `danger` and nothing else in that chart does.
+- Marks sit on `surface`; grid lines and baselines use `line`; values and labels use `ink`, `sub` or `muted`, never the series colour.
 - There is no categorical palette yet. The first chart that needs two or more series defines one: hues in a fixed order, a light and a dark step each, validated for colour-vision deficiency and for 3:1 against `surface` in both themes, then added to `tokens.json`. Do not pick series colours by eye.
 
 ## Iconography
 
-KubeSwift has no icon set. Use the chevron motif, mono labels and tags instead of icons. If an icon is unavoidable, use a stroked line icon at `stroke-node` weight in `stroke` or `accent`, never filled, never emoji.
+- Slides use no icons. Use the chevron motif, mono labels and tags instead.
+- The console and docs use [Lucide](https://lucide.dev) at a 1.5px stroke in `currentColor`: 16px in controls, 20px in navigation. Do not mix icon libraries.
+- A word is better than an icon when there is room for one, and a state is never an icon.
+- Never filled icons, never emoji.
 
 ## Accessibility
 
-- Text holds 4.5:1 on its ground in both themes; the usage note on each colour token names the grounds and ratios.
-- Known misses kept from the sources: `faint` on light (4.40:1), `code-muted` line numbers (2.84:1), `rule` lines (decorative, below 3:1).
-- Never tell states apart by teal versus blue alone: pair the fill with a label or a dashed border.
-- Status chips always show the phase word; success and danger differ mainly in hue.
+- Text holds 4.5:1 and control borders, focus rings and status shapes hold 3:1, in both themes. `tokens/contrast.json` lists every pair and `npm run check` fails when one drops under its floor.
+- `line`, `grid` and `field-line` are decorative and below 3:1. Never use them as the only edge of a control.
+- Colour never carries a state or an owner alone: states have a shape and a word, and diagram nodes KubeSwift owns have their own border as well as their own fill.
+- Any new text and ground pair goes into `tokens/contrast.json` before it is used.

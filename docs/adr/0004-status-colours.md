@@ -1,6 +1,6 @@
 # 0004. Five status colours, mapped from the API's phases
 
-Status: accepted
+Status: accepted, names, colours and the chip replaced by [0006](0006-console-layer.md). The phase map stands.
 
 ## Context
 

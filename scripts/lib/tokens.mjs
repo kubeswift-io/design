@@ -48,3 +48,16 @@ export function allHex(tok) {
   for (const th of themes(tok)) for (const v of Object.values(palette(tok, th))) set.add(v);
   return set;
 }
+
+// Type styles outside the Slides group as --text-* custom properties.
+export function textVars(tok) {
+  const lines = [':root {'];
+  for (const g of tok.type.groups.filter((x) => x.name !== 'Slides')) {
+    for (const s of g.styles) {
+      lines.push(`  --text-${s.name}: ${s.fontSize};`, `  --text-${s.name}-weight: ${s.fontWeight};`);
+      lines.push(`  --text-${s.name}-tracking: ${s.letterSpacing};`, `  --text-${s.name}-line-height: ${s.lineHeight};`);
+    }
+  }
+  lines.push('}');
+  return lines.join('\n');
+}

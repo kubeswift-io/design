@@ -28,6 +28,13 @@ function palette(theme) {
   return p;
 }
 const L = palette('light'), D = palette('dark');
+// The palette of title, section and closing slides: the same roles, read on the azure field of the variant.
+function onField(p) {
+  return Object.assign({}, p, {
+    bg: p.field, ink: p['on-field'], sub: p['field-sub'], muted: p['field-sub'],
+    line: p['field-line'], accent: p.signal, mark: p['on-field'],
+  });
+}
 
 const png = async (svg) => 'image/png;base64,' + (await sharp(Buffer.from(svg)).png({ palette: true, compressionLevel: 9 }).toBuffer()).toString('base64');
 
@@ -63,8 +70,8 @@ const X0 = 0.833, XW = 11.667, XR = X0 + XW;
 // ---- drawing helpers, bound to one presentation and variant ----
 function makeHelpers(pres, VARIANT) {
   function T(s, text, o) { s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontFace: SANS, valign: 'top' }, o)); }
-  function wordmark(s, P, x, y, w, h, size, swiftColor) {
-    T(s, [{ text: 'Kube', options: { color: P['brand-ink'] } }, { text: 'Swift', options: { color: swiftColor || P['brand-swift'], bold: true } }],
+  function wordmark(s, P, x, y, w, h, size) {
+    T(s, [{ text: 'Kube', options: { color: P.ink } }, { text: 'Swift', options: { color: P.accent, bold: true } }],
       { x, y, w, h, fontSize: size, valign: 'middle', objectName: 'Logo wordmark' });
   }
   function header(s, P, eyebrow, title) {
@@ -72,18 +79,19 @@ function makeHelpers(pres, VARIANT) {
     s.addText(title, { placeholder: 'title' });
     wordmark(s, P, 11.62, 0.57, 0.9, 0.36, 13);
   }
-  const KIND_NAME = { none: 'neutral', teal: 'KubeSwift-owned', blue: 'external', strong: 'convergence point' };
+  const KIND_NAME = { none: 'neutral', own: 'KubeSwift-owned', external: 'external', hub: 'convergence point' };
   function node(s, P, x, y, w, h, title, o = {}) {
     const kind = o.kind || 'none';
-    const fill = { none: null, teal: P['tint-teal'], blue: P['tint-blue'], strong: P['accent-fill'] }[kind];
-    const strong = kind === 'strong';
-    const tc = strong ? P['on-accent-fill'] : P.ink;
-    const sc = strong ? P['accent-fill-sub'] : P.sub;
+    const fill = { none: null, own: P['accent-soft'], external: P.raised, hub: P.accent }[kind];
+    const border = { none: P['line-strong'], own: P['accent-line'], external: P['line-strong'], hub: P.accent }[kind];
+    const hub = kind === 'hub';
+    const tc = hub ? P['on-accent'] : P.ink;
+    const sc = hub ? P['on-accent'] : P.sub;
     const runs = [{ text: title, options: { bold: true, fontSize: o.tsize || 17, color: tc, breakLine: !!o.sub } }];
     if (o.sub) runs.push({ text: o.sub, options: { fontSize: o.ssize || 13, color: sc, paraSpaceBefore: 4 } });
     const opts = {
       shape: pres.shapes.ROUNDED_RECTANGLE, x, y, w, h, rectRadius: 0.042,
-      line: { color: strong ? P['accent-fill'] : P.stroke, width: 1.5, dashType: o.dashed ? 'dash' : 'solid' },
+      line: { color: border, width: 1.5, dashType: o.dashed ? 'dash' : 'solid' },
       fontFace: SANS, align: 'center', valign: 'middle', margin: [4, 8, 4, 8],
       objectName: `Node ${o.dashed ? 'in progress' : KIND_NAME[kind]}: ${title}`,
     };
@@ -91,7 +99,7 @@ function makeHelpers(pres, VARIANT) {
     s.addText(runs, opts);
   }
   function arrow(s, P, x1, y1, x2, y2, o = {}) {
-    const line = { color: o.color || P.stroke, width: 1.5, dashType: o.dash ? 'dash' : 'solid' };
+    const line = { color: o.color || P.sub, width: 1.5, dashType: o.dash ? 'dash' : 'solid' };
     if (!o.noHead) line.endArrowType = 'arrow';
     s.addShape(pres.shapes.LINE, {
       x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1),
@@ -109,7 +117,7 @@ function makeHelpers(pres, VARIANT) {
     T(s, text, { x, y, w, h, fontSize: o.size || 13, color: o.color || P.sub, align: o.align || 'left', lineSpacingMultiple: 1.15, objectName: 'Caption' });
   }
   function rule(s, P, x, y, w, strong) {
-    s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line: { color: strong ? P.ink : P.rule, width: strong ? 1 : 0.75 }, objectName: strong ? 'Column rule' : 'Rule' });
+    s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line: { color: strong ? P.ink : P.line, width: strong ? 1 : 0.75 }, objectName: strong ? 'Column rule' : 'Rule' });
   }
   function tag(s, P, text, x, y, o = {}) {
     const size = o.size || 10.5;
@@ -118,11 +126,11 @@ function makeHelpers(pres, VARIANT) {
     const opts = {
       shape: pres.shapes.ROUNDED_RECTANGLE, x, y, w, h: 0.32, rectRadius: 0.042,
       fontFace: MONO, fontSize: size, bold: false, charSpacing: 0.8, align: 'center', valign: 'middle', margin: 0,
-      color: kind === 'fill' ? P['on-speed'] : kind === 'dashed' ? P.accent : P.ink,
-      line: { color: kind === 'fill' ? P.teal : kind === 'dashed' ? P.accent : P.ink, width: 1, dashType: kind === 'dashed' ? 'dash' : 'solid' },
+      color: kind === 'fill' ? P['on-accent'] : kind === 'dashed' ? P.accent : P.ink,
+      line: { color: kind === 'fill' || kind === 'dashed' ? P.accent : P['line-strong'], width: 1, dashType: kind === 'dashed' ? 'dash' : 'solid' },
       objectName: `Tag ${kind}: ${text}`,
     };
-    if (kind === 'fill') opts.fill = { color: P.teal };
+    if (kind === 'fill') opts.fill = { color: P.accent };
     s.addText(text, opts);
     return w;
   }
@@ -143,16 +151,16 @@ function makeHelpers(pres, VARIANT) {
   }
   function code(s, P, x, y, w, h, lines, o = {}) {
     const lh = o.lh || 0.36, top = o.top || 0.3;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.11, fill: { color: P['code-bg'] }, line: { color: VARIANT === 'dark' ? P.rule : P['code-bg'], width: 0.75 }, objectName: 'Code panel' });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.11, fill: { color: P.code }, line: { color: VARIANT === 'dark' ? P.line : P.code, width: 0.75 }, objectName: 'Code panel' });
     (o.hl || []).forEach((i) => {
-      s.addShape(pres.shapes.RECTANGLE, { x, y: y + top + i * lh, w, h: lh, fill: { color: P.teal, transparency: 86 }, line: { type: 'none' }, objectName: 'Code highlight' });
-      s.addShape(pres.shapes.RECTANGLE, { x, y: y + top + i * lh, w: 0.028, h: lh, fill: { color: P.teal }, line: { type: 'none' }, objectName: 'Code highlight bar' });
+      s.addShape(pres.shapes.RECTANGLE, { x, y: y + top + i * lh, w, h: lh, fill: { color: P.signal, transparency: 86 }, line: { type: 'none' }, objectName: 'Code highlight' });
+      s.addShape(pres.shapes.RECTANGLE, { x, y: y + top + i * lh, w: 0.028, h: lh, fill: { color: P.signal }, line: { type: 'none' }, objectName: 'Code highlight bar' });
     });
     const runs = [];
     lines.forEach((segs, i) => {
       const pre = o.numbers === false ? [] : [{ text: String(i + 1).padStart(2, ' ') + '   ', options: { color: P['code-muted'] } }];
       const parts = pre.concat(segs.map(([t, k]) => ({ text: t, options: {
-        color: k === 'v' ? P['code-value'] : k === 'k' ? P['code-key'] : k === 'p' ? P['code-value'] : k === 'c' ? P['code-muted'] : P['code-ink'], bold: k === 'v',
+        color: k === 'v' ? P['code-key'] : k === 'k' ? P['code-name'] : k === 'p' ? P['code-key'] : k === 'c' ? P['code-muted'] : P['code-ink'], bold: k === 'v',
       } })));
       parts[parts.length - 1].options.breakLine = i < lines.length - 1;
       runs.push(...parts);
@@ -164,17 +172,17 @@ function makeHelpers(pres, VARIANT) {
     points.push({ close: true });
     s.addShape(pres.shapes.CUSTOM_GEOMETRY, { x, y, w, h, points, line, objectName: name });
   }
-  // The outlined hexagon motif of the title slide: two offset hexagon outlines and the chevron in teal at partial
+  // The outlined hexagon motif of the title slide: two offset hexagon outlines and the chevron in citron at partial
   // opacity, with a dashed crosshair, bleeding off the right edge. Title slides only.
   function hexMotif(s, P) {
     const sc = 1 / 144, OX = 1160, OY = 90;
     const hx = [[450, 40], [805, 245], [805, 655], [450, 860], [95, 655], [95, 245]];
     const hexJ = [[452, 46], [800, 248], [808, 652], [448, 856], [98, 650], [92, 250]];
     const chev = [[310, 270], [630, 450], [310, 630], [435, 630], [488, 450], [435, 270]];
-    s.addShape(pres.shapes.LINE, { x: (OX + 450) * sc, y: OY * sc, w: 0, h: 900 * sc, line: { color: P.rule, width: 0.75, dashType: 'dash' }, objectName: 'Crosshair vertical' });
-    s.addShape(pres.shapes.LINE, { x: OX * sc, y: (OY + 450) * sc, w: (1920 - OX) * sc, h: 0, line: { color: P.rule, width: 0.75, dashType: 'dash' }, objectName: 'Crosshair horizontal' });
+    s.addShape(pres.shapes.LINE, { x: (OX + 450) * sc, y: OY * sc, w: 0, h: 900 * sc, line: { color: P.line, width: 0.75, dashType: 'dash' }, objectName: 'Crosshair vertical' });
+    s.addShape(pres.shapes.LINE, { x: OX * sc, y: (OY + 450) * sc, w: (1920 - OX) * sc, h: 0, line: { color: P.line, width: 0.75, dashType: 'dash' }, objectName: 'Crosshair horizontal' });
     const bb = (pts) => { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
-    for (const [pts, ln, nm] of [[hexJ, { color: P.teal, width: 0.75, transparency: 70 }, 'Hexagon sketch'], [hx, { color: P.teal, width: 1.5, transparency: 45 }, 'Hexagon'], [chev, { color: P.teal, width: 1.5, transparency: 45 }, 'Chevron']]) {
+    for (const [pts, ln, nm] of [[hexJ, { color: P.signal, width: 0.75, transparency: 70 }, 'Hexagon sketch'], [hx, { color: P.signal, width: 1.5, transparency: 45 }, 'Hexagon'], [chev, { color: P.signal, width: 1.5, transparency: 45 }, 'Chevron']]) {
       const [x1, y1, x2, y2] = bb(pts);
       freeform(s, (OX + x1) * sc, (OY + y1) * sc, (x2 - x1) * sc, (y2 - y1) * sc, pts, sc, x1, y1, ln, nm);
     }
@@ -206,4 +214,4 @@ async function write(pres, OUT) {
   console.log('wrote', path.relative(process.cwd(), OUT));
 }
 
-module.exports = { ROOT, tok, L, D, MARK_PATH, markPng, gridPng, qrPng, SANS, MONO, HAND, G, g, X0, XW, XR, makeHelpers, write };
+module.exports = { ROOT, tok, L, D, onField, MARK_PATH, markPng, gridPng, qrPng, SANS, MONO, HAND, G, g, X0, XW, XR, makeHelpers, write };

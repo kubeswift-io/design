@@ -4,15 +4,15 @@
 //        node kits/pptx/generate.cjs light out.pptx
 const pptxgen = require('pptxgenjs');
 const path = require('path');
-const { L, D, markPng, gridPng, SANS, MONO, HAND, G, g, X0, XW, XR, makeHelpers, write } = require('./lib.cjs');
+const { L, D, onField, markPng, gridPng, SANS, MONO, HAND, G, g, X0, XW, XR, makeHelpers, write } = require('./lib.cjs');
 
 async function build(VARIANT, OUT) {
 const P0 = VARIANT === 'dark' ? D : L;   // content slides
-const PN = D;                             // navy slides (title, divider) in both variants
+const PF = onField(P0);                   // azure slides (title, divider) in both variants
 const IMG = {
   grid: await gridPng(P0.bg, P0.grid),
-  markContent: await markPng(P0['brand-ink']),
-  markNavy: await markPng(D['brand-ink']),
+  markContent: await markPng(P0.accent),
+  markField: await markPng(PF.mark),
 };
 
 
@@ -31,7 +31,7 @@ pres.defineSlideMaster({
     { placeholder: { options: { name: 'title', type: 'title', x: X0, y: 1.0, w: XW, h: 0.75, fontFace: SANS, fontSize: 32, bold: true, color: P0.ink, margin: 0, valign: 'middle', align: 'left' }, text: '' } },
   ],
 });
-pres.defineSlideMaster({ title: 'KS Navy', background: { color: PN.navy }, objects: [] });
+pres.defineSlideMaster({ title: 'KS Field', background: { color: PF.bg }, objects: [] });
 
 const { T, header, node, arrow, group, mlabel, caption, rule, tag, ann, curvedPointer, takeaway, code, freeform, hexMotif } = makeHelpers(pres, VARIANT);
 function slide(layout, notes) { const s = pres.addSlide({ masterName: layout }); if (notes) s.addNotes(notes); return s; }
@@ -39,12 +39,12 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
 // =====================================================================
 // 1. Title (KCD UK title composition)
 {
-  const P = PN;
-  const s = slide('KS Navy', 'Title slide of the kit. The composition is the KubeSwift title slide: logo top-left, mono eyebrow in teal, display title, subtitle, footer, outlined hexagon bleeding off the right edge. Duplicate this slide to start a deck.');
+  const P = PF;
+  const s = slide('KS Field', 'Title slide of the kit. The composition is the KubeSwift title slide: logo top-left, mono eyebrow in citron, display title, subtitle, footer, outlined hexagon bleeding off the right edge. Duplicate this slide to start a deck.');
   hexMotif(s, P);
-  s.addImage({ data: IMG.markNavy, x: X0, y: 0.833, w: 0.444, h: 0.444, altText: 'KubeSwift logo' });
-  T(s, [{ text: 'Kube', options: { color: P.ink } }, { text: 'Swift', options: { color: P.teal, bold: true } }], { x: 1.42, y: 0.8, w: 2.5, h: 0.5, fontSize: 22, valign: 'middle', objectName: 'Logo wordmark' });
-  T(s, 'KUBESWIFT DESIGN SYSTEM', { x: X0, y: 2.2, w: 8, h: 0.3, fontFace: MONO, fontSize: 13, color: P.teal, charSpacing: 2.3, valign: 'middle' });
+  s.addImage({ data: IMG.markField, x: X0, y: 0.833, w: 0.444, h: 0.444, altText: 'KubeSwift logo' });
+  T(s, [{ text: 'Kube', options: { color: P.ink } }, { text: 'Swift', options: { color: P.accent, bold: true } }], { x: 1.42, y: 0.8, w: 2.5, h: 0.5, fontSize: 22, valign: 'middle', objectName: 'Logo wordmark' });
+  T(s, 'KUBESWIFT DESIGN SYSTEM', { x: X0, y: 2.2, w: 8, h: 0.3, fontFace: MONO, fontSize: 13, color: P.accent, charSpacing: 2.3, valign: 'middle' });
   T(s, 'Diagram kit', { x: X0, y: 2.6, w: 8.0, h: 1.2, fontSize: 68, bold: true, color: P.ink, valign: 'middle' });
   T(s, `Editable shapes for architecture slides, ${VARIANT} theme.\nCopy a shape, paste it, retitle it.`, { x: X0, y: 4.0, w: 7.4, h: 0.85, fontSize: 19, color: P.muted, lineSpacingMultiple: 1.2 });
   T(s, 'Colours from tokens.json · 48px blueprint grid · 1.5pt strokes', { x: X0, y: 6.3, w: 8, h: 0.35, fontFace: MONO, fontSize: 13, color: P.muted, charSpacing: 0.8, valign: 'middle' });
@@ -54,12 +54,12 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
 // 2. Ownership
 {
   const P = P0;
-  const s = slide('KS Content', 'The fill of a node says who owns the thing it names. Use at most one convergence-point node per diagram. Every node is one shape: the text lives inside it, so moving it moves the label. Shapes are named in the Selection Pane by role.');
+  const s = slide('KS Content', 'The fill and border of a node say who owns the thing it names. Use at most one convergence-point node per diagram. Every node is one shape: the text lives inside it, so moving it moves the label. Shapes are named in the Selection Pane by role.');
   header(s, P, '01 · OWNERSHIP', 'Fill means ownership.');
   const items = [
-    ['teal', 'KubeSwift controller', 'reconciles guests', 'tint-teal', 'KubeSwift owns it', 'controllers, SwiftGuestPool, swiftletd'],
-    ['blue', 'Flux', 'applies manifests', 'tint-blue', 'Kubernetes or another project owns it', 'Flux, kube-scheduler, OCIRepository'],
-    ['strong', 'Kubernetes API', 'SwiftGuestPool', 'accent-fill', 'Everything converges on it', 'the API, Cloud Hypervisor, the VM'],
+    ['own', 'KubeSwift controller', 'reconciles guests', 'accent-soft', 'KubeSwift owns it', 'controllers, SwiftGuestPool, swiftletd'],
+    ['external', 'Flux', 'applies manifests', 'raised', 'Kubernetes or another project owns it', 'Flux, kube-scheduler, OCIRepository'],
+    ['hub', 'Kubernetes API', 'SwiftGuestPool', 'accent', 'Everything converges on it', 'the API, Cloud Hypervisor, the VM'],
     ['none', 'OCI config', null, 'outline', 'A neutral resource or input', 'a Service, a Pod, an artifact'],
     ['dashed', 'Importing', 'in progress', 'dashed', 'In progress, a group, or imperative', 'Importing, kubectl drain'],
   ];
@@ -85,7 +85,7 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
     ['M · ONE LINE', g(13), g(7), g(2), 17, false],
     ['S · DENSE', g(17), g(6), g(1.5), 15, false],
   ];
-  const cols = [['teal', 'SwiftGuestPool', 'fleet desired state'], ['blue', 'kube-scheduler', 'places the launcher Pod'], ['none', 'Launcher Pod', 'swiftletd + VM runtime']];
+  const cols = [['own', 'SwiftGuestPool', 'fleet desired state'], ['external', 'kube-scheduler', 'places the launcher Pod'], ['none', 'Launcher Pod', 'swiftletd + VM runtime']];
   rows.forEach(([lab, y, w, h, ts, two]) => {
     mlabel(s, P, lab, X0, y + h / 2 - 0.14, 2.2);
     cols.forEach(([k, t, sub], i) => {
@@ -105,26 +105,26 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
   mlabel(s, P, 'STRAIGHT', X0, g(6.5), 4);
   node(s, P, g(3), g(8), g(6), g(2), 'OCI config');
   arrow(s, P, g(9), g(9), g(12), g(9));
-  node(s, P, g(12), g(8), g(6), g(2), 'Flux', { kind: 'blue' });
+  node(s, P, g(12), g(8), g(6), g(2), 'Flux', { kind: 'external' });
   // panel B orthogonal
   mlabel(s, P, 'ORTHOGONAL', g(21), g(6.5), 4);
-  node(s, P, g(21), g(8), g(6), g(2), 'Kubernetes API', { kind: 'strong' });
+  node(s, P, g(21), g(8), g(6), g(2), 'Kubernetes API', { kind: 'hub' });
   arrow(s, P, g(24), g(10), g(24), g(12), { noHead: true });
   arrow(s, P, g(24), g(12), g(30), g(12));
-  node(s, P, g(30), g(11), g(6), g(2), 'Controller', { kind: 'teal' });
+  node(s, P, g(30), g(11), g(6), g(2), 'Controller', { kind: 'own' });
   // panel C fan-out
   mlabel(s, P, 'FAN-OUT', X0, g(14), 4);
-  node(s, P, g(8), g(15), g(6), g(1.5), 'OCI Registry', { kind: 'strong', tsize: 15 });
+  node(s, P, g(8), g(15), g(6), g(1.5), 'OCI Registry', { kind: 'hub', tsize: 15 });
   arrow(s, P, g(11), g(16.5), g(11), g(17.25), { noHead: true });
   arrow(s, P, g(5.25), g(17.25), g(16.75), g(17.25), { noHead: true });
-  [[g(2.75), 'Config bundle', 'blue'], [g(8.5), 'Golden VM disk', 'teal'], [g(14.25), 'Kernel', 'teal']].forEach(([x, t, k]) => {
+  [[g(2.75), 'Config bundle', 'external'], [g(8.5), 'Golden VM disk', 'own'], [g(14.25), 'Kernel', 'own']].forEach(([x, t, k]) => {
     arrow(s, P, x + g(2.5), g(17.25), x + g(2.5), g(18));
     node(s, P, x, g(18), g(5), g(1.5), t, { kind: k, tsize: 13 });
   });
   // panel D two relationships
   mlabel(s, P, 'TWO RELATIONSHIPS, TWO ARROWS', g(21), g(14), 5);
-  node(s, P, g(21), g(15.5), g(5), g(3), 'Kubernetes API', { kind: 'strong', tsize: 15 });
-  node(s, P, g(31), g(15.5), g(5), g(3), 'Controller', { kind: 'teal', tsize: 15 });
+  node(s, P, g(21), g(15.5), g(5), g(3), 'Kubernetes API', { kind: 'hub', tsize: 15 });
+  node(s, P, g(31), g(15.5), g(5), g(3), 'Controller', { kind: 'own', tsize: 15 });
   arrow(s, P, g(31), g(16.5), g(26), g(16.5));
   arrow(s, P, g(26), g(17.5), g(31), g(17.5));
   T(s, 'watches spec', { x: g(26), y: g(16.5) - 0.32, w: g(5), h: 0.28, fontFace: MONO, fontSize: 11, color: P.accent, align: 'center', valign: 'middle', objectName: 'Connector label' });
@@ -140,14 +140,14 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
   group(s, P, g(3), g(6.5), g(9), g(10), 'reconciles configuration');
   node(s, P, g(4.5), g(8.5), g(6), g(2), 'OCI config');
   arrow(s, P, g(7.5), g(10.5), g(7.5), g(12.5));
-  node(s, P, g(4.5), g(12.5), g(6), g(2.5), 'Flux', { kind: 'blue', tsize: 20 });
+  node(s, P, g(4.5), g(12.5), g(6), g(2.5), 'Flux', { kind: 'external', tsize: 20 });
   arrow(s, P, g(10.5), g(13.75), g(15), g(13.75));
-  node(s, P, g(15), g(12.5), g(8), g(2.5), 'Kubernetes API', { kind: 'strong', tsize: 20 });
+  node(s, P, g(15), g(12.5), g(8), g(2.5), 'Kubernetes API', { kind: 'hub', tsize: 20 });
   ann(s, P, 'same CRDs, no special Flux integration', g(16), g(7.5), g(14), 0.5, -3);
   curvedPointer(s, P, g(18), g(9.2), g(1.5), g(3));
   group(s, P, g(25.5), g(9.5), g(11), g(7), 'reconciles VM execution');
   arrow(s, P, g(23), g(13.75), g(27), g(13.75));
-  node(s, P, g(27), g(12.5), g(8), g(2.5), 'KubeSwift controller', { kind: 'teal' });
+  node(s, P, g(27), g(12.5), g(8), g(2.5), 'KubeSwift controller', { kind: 'own' });
   takeaway(s, P, 'Takeaway line: a rule across the content width and one sentence in bold.', 6.45);
 }
 
@@ -155,7 +155,7 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
 // 6. Labels: tags and column headers
 {
   const P = P0;
-  const s = slide('KS Content', 'Tags are uppercase mono labels. Filled teal for the one status that matters most on the slide; outline for a neutral fact; dashed for early or experimental. Column headers are a rule in ink, an uppercase mono label in accent, an optional tag, then body copy.');
+  const s = slide('KS Content', 'Tags are uppercase mono labels. Filled azure for the one status that matters most on the slide; outline for a neutral fact; dashed for early or experimental. Column headers are a rule in ink, an uppercase mono label in accent, an optional tag, then body copy.');
   header(s, P, '04 · LABELS', 'Tags and column headers.');
   const tags = [['fill', 'KEY STATUS', 'filled · the one status that matters'], ['outline', 'NEUTRAL FACT', 'outline · a version, a platform'], ['dashed', 'EARLY', 'dashed · early or experimental']];
   let x = X0;
@@ -183,7 +183,7 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
 // 7. Code
 {
   const P = P0;
-  const s = slide('KS Content', 'Code panels: 10 to 14 lines of real code at 14pt. Highlight the one line the slide is about and colour its value teal. Shell panels drop the line numbers and use a teal $ prompt.');
+  const s = slide('KS Content', 'Code panels: 10 to 14 lines of real code at 14pt. Highlight the one line the slide is about and colour its value citron. Shell panels drop the line numbers and use a citron $ prompt.');
   header(s, P, '05 · CODE', 'One panel, one highlighted line.');
   mlabel(s, P, 'YAML', X0, g(5.8), 3);
   code(s, P, X0, g(6.8), 6.6, 4.3, [
@@ -216,7 +216,7 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
   header(s, P, '06 · STATES', 'Applied is not ready.');
   rule(s, P, X0, g(6.3), XW, true);
   mlabel(s, P, 'STATE TIMELINE', X0, g(6.3) + 0.12, 4);
-  const st = [['SwiftImage applied', 'none', g(8), false], ['Pending', 'none', g(6), false], ['Importing', 'none', g(6), true], ['Ready', 'strong', g(6), false]];
+  const st = [['SwiftImage applied', 'none', g(8), false], ['Pending', 'none', g(6), false], ['Importing', 'none', g(6), true], ['Ready', 'hub', g(6), false]];
   let x = g(3);
   st.forEach(([t, k, w, d], i) => {
     node(s, P, x, g(8.5), w, g(2), t, { kind: k, dashed: d });
@@ -225,8 +225,8 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
   });
   rule(s, P, X0, g(12.8), XW, true);
   mlabel(s, P, 'IMPERATIVE ACTION BESIDE DESIRED STATE', X0, g(12.8) + 0.12, 6);
-  node(s, P, g(3), g(15), g(8), g(2.5), 'Git / Flux', { kind: 'blue', sub: 'owns spec.replicas' });
-  node(s, P, g(14), g(15), g(8), g(2.5), 'KubeSwift', { kind: 'teal', sub: 'owns observed status' });
+  node(s, P, g(3), g(15), g(8), g(2.5), 'Git / Flux', { kind: 'external', sub: 'owns spec.replicas' });
+  node(s, P, g(14), g(15), g(8), g(2.5), 'KubeSwift', { kind: 'own', sub: 'owns observed status' });
   node(s, P, g(25), g(15), g(8), g(2.5), 'kubectl drain', { dashed: true, sub: 'an operator action' });
   takeaway(s, P, 'Gate on the state you need, not on the resource being applied.', 6.45);
 }
@@ -240,14 +240,14 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
   group(s, P, g(2.5), g(6.3), g(9.5), g(9.2), 'reconciles configuration');
   node(s, P, g(3.75), g(7.7), g(6.5), g(2), 'OCI config');
   arrow(s, P, g(7), g(9.7), g(7), g(11.5));
-  node(s, P, g(3.75), g(11.5), g(6.5), g(3), 'Flux', { kind: 'blue', tsize: 20 });
+  node(s, P, g(3.75), g(11.5), g(6.5), g(3), 'Flux', { kind: 'external', tsize: 20 });
   arrow(s, P, g(10.25), g(13), g(13), g(13));
-  node(s, P, g(13), g(11.5), g(9), g(3), 'Kubernetes API', { kind: 'strong', tsize: 20 });
+  node(s, P, g(13), g(11.5), g(9), g(3), 'Kubernetes API', { kind: 'hub', tsize: 20 });
   arrow(s, P, g(17.5), g(14.5), g(17.5), g(16.25));
   node(s, P, g(13), g(16.25), g(9), g(2), 'SwiftGuest / SwiftGuestPool', { tsize: 14 });
   arrow(s, P, g(22), g(13), g(27), g(13));
   group(s, P, g(26.25), g(9.5), g(10.5), g(9.75), 'reconciles VM execution');
-  node(s, P, g(27), g(11.5), g(9), g(3), 'KubeSwift controller', { kind: 'teal' });
+  node(s, P, g(27), g(11.5), g(9), g(3), 'KubeSwift controller', { kind: 'own' });
   arrow(s, P, g(31.5), g(14.5), g(31.5), g(16.25));
   node(s, P, g(27), g(16.25), g(9), g(2), 'Pod  →  Cloud Hypervisor  →  VM', { tsize: 13 });
   ann(s, P, 'same CRDs, no special Flux integration', g(13), g(7), g(12), 0.5, -3);
@@ -261,7 +261,7 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
   const P = P0;
   const s = slide('KS Content', 'A left-to-right chain example: four large nodes, one per ownership role, with supporting resources below as medium neutral nodes.');
   header(s, P, '07 · EXAMPLE', 'The VM becomes a Kubernetes workload.');
-  const steps = [['SwiftGuestPool', 'fleet desired state', 'teal'], ['SwiftGuest', 'one guest per replica', 'teal'], ['Launcher Pod', 'swiftletd + VM runtime', 'blue'], ['Cloud Hypervisor', 'runs the virtual machine', 'strong']];
+  const steps = [['SwiftGuestPool', 'fleet desired state', 'own'], ['SwiftGuest', 'one guest per replica', 'own'], ['Launcher Pod', 'swiftletd + VM runtime', 'external'], ['Cloud Hypervisor', 'runs the virtual machine', 'hub']];
   steps.forEach(([t, sub, k], i) => {
     const x = g(3) + i * g(9);
     node(s, P, x, g(7), g(7.5), g(3), t, { kind: k, sub });
@@ -276,12 +276,12 @@ function slide(layout, notes) { const s = pres.addSlide({ masterName: layout });
 // =====================================================================
 // 11. Section divider
 {
-  const P = PN;
-  const s = slide('KS Navy', 'Section divider: navy in both deck themes, the section number in mono teal, the title in white. The number matches the eyebrows of the slides that follow.');
-  T(s, '02', { x: X0, y: 2.0, w: 6, h: 1.45, fontFace: MONO, fontSize: 90, color: P.teal, valign: 'middle', objectName: 'Section number' });
+  const P = PF;
+  const s = slide('KS Field', 'Section divider: azure in both decks, deeper in the dark one, the section number in mono citron, the title in white. The number matches the eyebrows of the slides that follow.');
+  T(s, '02', { x: X0, y: 2.0, w: 6, h: 1.45, fontFace: MONO, fontSize: 90, color: P.accent, valign: 'middle', objectName: 'Section number' });
   T(s, 'Section title', { x: X0, y: 3.55, w: 11, h: 1.2, fontSize: 66, bold: true, color: P.ink, valign: 'middle', objectName: 'Section title' });
-  s.addImage({ data: IMG.markNavy, x: X0, y: 6.3, w: 0.33, h: 0.33, altText: 'KubeSwift logo' });
-  T(s, [{ text: 'Kube', options: { color: P.ink } }, { text: 'Swift', options: { color: P.teal, bold: true } }], { x: X0 + 0.45, y: 6.27, w: 2.5, h: 0.4, fontSize: 16, valign: 'middle', objectName: 'Logo wordmark' });
+  s.addImage({ data: IMG.markField, x: X0, y: 6.3, w: 0.33, h: 0.33, altText: 'KubeSwift logo' });
+  T(s, [{ text: 'Kube', options: { color: P.ink } }, { text: 'Swift', options: { color: P.accent, bold: true } }], { x: X0 + 0.45, y: 6.27, w: 2.5, h: 0.4, fontSize: 16, valign: 'middle', objectName: 'Logo wordmark' });
 }
 
 await write(pres, OUT);

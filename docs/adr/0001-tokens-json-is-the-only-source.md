@@ -1,6 +1,6 @@
 # 0001. tokens.json is the only source of colour and type values
 
-Status: accepted
+Status: accepted. The drifted pairs it settles were retired by [0005](0005-azure-and-citron.md)
 
 ## Context
 

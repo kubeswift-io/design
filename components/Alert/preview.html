@@ -1,0 +1,15 @@
+<!-- @dsCard group="Status" height=210 subtitle="Information, warning and error banners" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<title>Alert</title><style>html,body{margin:0;background:var(--bg)}</style></head>
+<body>
+<div class="ks" style="padding:16px;display:grid;gap:12px">
+  <div class="ks-alert ks-tone-progress"><span class="ks-alert__title">Migrating to node-b</span><span class="ks-alert__body">The guest keeps running on node-a until the copy is complete.</span></div>
+  <div class="ks-alert ks-tone-warning"><span class="ks-alert__title">Warm pool is degraded</span><span class="ks-alert__body">3 of 5 slots are ready. New sandboxes may start cold.</span></div>
+  <div class="ks-alert ks-tone-error" role="alert"><span class="ks-alert__title">Import failed</span><span class="ks-alert__body">The registry refused the credentials for ubuntu-noble. Update the pull secret, then apply the image again.</span></div>
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 0003. In diagrams, fill means ownership
 
-Status: accepted
+Status: accepted, colours replaced by [0005](0005-azure-and-citron.md)
 
 ## Context
 
