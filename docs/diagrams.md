@@ -2,34 +2,34 @@
 
 Architecture diagrams carry most KubeSwift talks. Every diagram uses the same rules, so a reader who has seen one can read the next without a legend.
 
-## Fill means ownership
+## Fill and border mean ownership
 
 | Fill | Token | Means | Examples |
 | --- | --- | --- | --- |
-| Teal tint | `tint-teal` | KubeSwift owns and reconciles it | KubeSwift controller, `SwiftGuestPool`, swiftletd |
-| Blue tint | `tint-blue` | Kubernetes or another project owns it | Flux, kube-scheduler, an `OCIRepository` |
-| Accent fill | `accent-fill`, text `on-accent-fill`, subtitle `accent-fill-sub` | The thing everything converges on | Kubernetes API, Cloud Hypervisor, the running VM |
-| Outline only | no fill, `stroke` border | A neutral resource or input | OCI config, a Service, a Pod |
-| Dashed outline | `stroke` or `accent`, dashed | A group, an in-progress state, or an imperative action | "reconciles configuration", `Importing`, a node drain |
+| Azure tint | `accent-soft`, border `accent-line` | KubeSwift owns and reconciles it | KubeSwift controller, `SwiftGuestPool`, swiftletd |
+| Slate | `raised`, border `line-strong` | Kubernetes or another project owns it | Flux, kube-scheduler, an `OCIRepository` |
+| Azure | `accent`, text and subtitle `on-accent` | The thing everything converges on | Kubernetes API, Cloud Hypervisor, the running VM |
+| Outline only | no fill, `line-strong` border | A neutral resource or input | OCI config, a Service, a Pod |
+| Dashed outline | `line-strong` or `accent-line`, dashed | A group, an in-progress state, or an imperative action | "reconciles configuration", `Importing`, a node drain |
 
-Use at most one accent-fill node per diagram. If two things look equally central, the diagram has two messages; split it.
+What KubeSwift owns is azure; what it does not own is neutral. Use at most one `accent` node per diagram. If two things look equally central, the diagram has two messages; split it.
 
 ## Nodes
 
-- Rounded rectangle, `radius-node`, `stroke-node` border in `stroke`.
+- Rounded rectangle, `radius-base`, `stroke-node` border.
 - Title in `slide-node` (34px, 600), optional second line in `slide-node-sub` in `sub`. Centre both.
 - Kind names inside nodes are written exactly (see Naming); the sans face is fine inside a node title.
 - Snap node edges to the 48px grid. Keep 32px or more between nodes.
 
 ## Connectors
 
-- Straight or orthogonal lines only, `stroke-node` in `stroke`, with an open arrowhead at the target.
+- Straight or orthogonal lines only, `stroke-node` in `sub`, with an open arrowhead at the target.
 - One arrow means one relationship. Do not draw a two-headed arrow; draw two arrows or name the loop.
 - Fan-out: a short stem from the source, a horizontal bar, then a short arrow into each target.
 
 ## Groups
 
-- A dashed frame in `accent` around the nodes it groups, `radius-node`, with a lowercase mono label inside its top-left corner in `accent`: "reconciles configuration".
+- A dashed frame in `accent-line` around the nodes it groups, `radius-base`, with a lowercase mono label inside its top-left corner in `accent`: "reconciles configuration".
 - Groups do not nest more than one level.
 
 ## Annotations
@@ -39,7 +39,7 @@ Use at most one accent-fill node per diagram. If two things look equally central
 
 ## Takeaway line
 
-When a diagram needs a one-line conclusion, close the slide with a `rule` line across the content width and the sentence below it in `slide-body` at 700 in `ink`.
+When a diagram needs a one-line conclusion, close the slide with a `line` rule across the content width and the sentence below it in `slide-body` at 700 in `ink`.
 
 ## PowerPoint
 

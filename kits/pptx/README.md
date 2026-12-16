@@ -11,7 +11,7 @@ Install Space Grotesk, IBM Plex Mono and Architects Daughter from [`fonts/`](../
 
 ## Talk template
 
-Ten slides: title, agenda, section divider, list, two columns, diagram, code, number, demo and closing with a QR code. Each slide's speaker notes state the rule it shows. Title, section and closing slides are navy in both versions; the content slides follow the theme.
+Ten slides: title, agenda, section divider, list, two columns, diagram, code, number, demo and closing with a QR code. Each slide's speaker notes state the rule it shows. Title, section and closing slides are azure in both versions, deeper in the dark one; the content slides follow the theme.
 
 The layouts are real slide layouts, so Home > New Slide offers them with their placeholders:
 

@@ -1,0 +1,68 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<title>KubeSwift</title>
+<style>
+  html, body { margin: 0; background: var(--bg); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--bg); }
+  .cover svg { position: absolute; inset: 0; }
+  .field { fill: var(--field); }
+  .signal { fill: var(--signal); }
+  .soft { fill: var(--accent-soft); }
+  .ink { fill: var(--ink); }
+  .blk { rx: var(--radius-base); }
+  .chev { fill: none; stroke: var(--field-line); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .hot { stroke: var(--signal); }
+  .words { position: absolute; left: var(--space-48); bottom: var(--space-48); width: 432px; }
+  .words h1 { margin: 0; font-family: var(--font-sans); font-size: 88px; line-height: .92; letter-spacing: -0.03em; font-weight: 400; color: var(--ink); }
+  .words b { font-weight: 700; }
+  .words p { margin: var(--space-16) 0 0; font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+<!--
+  blocks      field slab 320x288 bleeding off top, right and bottom; signal 96x96; accent-soft 96x96; ink 32x48
+  arrangement one tall slab with satellites stepping down its left edge, space-8 gutters, like work arriving at a node
+  pattern     the carved chevron on a space-48 by 40 lattice, one row lit: "a chevron is work under way"
+  scales      sides in space-32 and space-48 multiples; corners radius-base; chevron stroke as in chevron.svg
+-->
+<rect class="field" x="640" y="0" width="320" height="288"/>
+<rect class="signal blk" x="536" y="144" width="96" height="96"/>
+<rect class="soft blk" x="536" y="40" width="96" height="96"/>
+<rect class="ink blk" x="496" y="192" width="32" height="48"/>
+<g transform="translate(694 52)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(742 52)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(790 52)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(838 52)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(886 52)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(694 92)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(742 92)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(790 92)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(838 92)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(886 92)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(694 132)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(742 132)"><path class="chev hot" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(790 132)"><path class="chev hot" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(838 132)"><path class="chev hot" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(886 132)"><path class="chev hot" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(694 172)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(742 172)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(790 172)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(838 172)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(886 172)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(694 212)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(742 212)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(790 212)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(838 212)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+<g transform="translate(886 212)"><path class="chev" d="M5,4 L14,12 L5,20"/></g>
+</svg>
+<div class="words"><h1>Kube<b>Swift</b></h1><p>Kubernetes-native VM orchestration on Cloud Hypervisor</p></div>
+</div>
+</body>
+</html>

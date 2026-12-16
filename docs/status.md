@@ -1,28 +1,30 @@
 # Status
 
-How a KubeSwift phase is shown: in the console, in docs and on slides. Every phase maps to one of five statuses, and each status has a text token and a fill token that hold 4.5:1 in both themes.
+How a KubeSwift phase is shown: in the console and in docs. Every phase maps to one tone, and each tone has a shape, a colour and a class.
 
-| Status | Tokens | Means |
-| --- | --- | --- |
-| success | `status-success` on `status-success-bg` | A healthy end state |
-| info | `status-info` on `status-info-bg` | Work in progress that is expected to finish |
-| warning | `status-warning` on `status-warning-bg` | Waiting to start, or running but partly healthy |
-| danger | `status-danger` on `status-danger-bg` | Failed; needs a person |
-| neutral | `status-neutral` on `status-neutral-bg` | Inactive by choice, or unknown |
+| Tone | Shape | Colour | Class | Means |
+| --- | --- | --- | --- | --- |
+| ready | Disc | `ok` | `.ks-tone-ready` | A healthy end state |
+| progress | Chevron | `info` | `.ks-tone-progress` | Work under way that is expected to finish |
+| warning | Triangle | `warn` | `.ks-tone-warning` | Waiting to start, or running but partly healthy |
+| error | Diamond | `danger` | `.ks-tone-error` | Failed; needs a person |
+| idle | Ring | `idle` | `.ks-tone-idle` | Inactive by choice |
+| unknown | Three dashes | `idle` | `.ks-tone-unknown` | Unknown, or no report yet |
 
 ## Rules
 
-- A phase chip always shows the phase word, as the API reports it. Colour never carries the state alone: the success green and the danger red differ mainly in hue.
-- `Pending` is always warning, on every kind. The verb phases (`Importing`, `Pulling`, `StopAndCopy`, `Restoring` and the rest) are always info.
-- An empty phase shows a muted placeholder, not a chip.
-- Teal is not a status colour. It stays the brand's speed accent and, in diagrams, the fill of what KubeSwift owns.
-- In diagrams, a state timeline keeps the diagram rules: in-progress states are dashed, the converged state is `accent-fill`. Status colours are for chips, not diagram nodes.
+- The phase word is always shown, as the API reports it. The shape and the colour repeat it.
+- `Pending` is always warning, on every kind. The verb phases (`Importing`, `Pulling`, `StopAndCopy`, `Restoring` and the rest) are always progress.
+- As a status shape, the chevron means work under way and nothing else.
+- An empty phase shows a muted placeholder, not a status.
+- Azure and citron are never states. Teal is only ever the colour of work under way.
+- In diagrams, a state timeline keeps the diagram rules: in-progress states are dashed, the converged state is `accent`. Status shapes are for the console and docs, not diagram nodes.
 
 ## Phase map
 
 Taken from the `status.phase` enums in the CRDs.
 
-| Kind | success | info | warning | danger | neutral |
+| Kind | ready | progress | warning | error | idle |
 | --- | --- | --- | --- | --- | --- |
 | `SwiftGuest` | `Running` | | `Pending`, `Scheduling` | `Failed` | `Stopped` |
 | `SwiftImage` | `Ready` | `Importing`, `Validating`, `Preparing`, `Snapshotting` | `Pending` | `Failed` | |
@@ -36,11 +38,11 @@ Taken from the `status.phase` enums in the CRDs.
 | `SwiftGPUNode` | `Ready` | `Discovering` | | `Error` | |
 | `SwiftSnapshotSchedule` | `Active` | | | | `Suspended` |
 
-Kinds without a phase (`SwiftGuestPool`, `Cluster`, the policies and storage locations) report a `Ready` condition: `True` is success, `False` is danger, `Unknown` is neutral.
+Kinds without a phase (`SwiftGuestPool`, `Cluster`, the policies and storage locations) report a `Ready` condition: `True` is ready, `False` is error, `Unknown` is unknown.
 
 ## The console today
 
-The console colours phases with Angular Material defaults. Two things differ from this page:
+The console ([kubeswift-ui](https://github.com/kubeswift-io/kubeswift-ui)) carries its own copy of the tokens and maps every phase once, in `src/styles.scss`, as this page does. Its copy is from before version 0.2.0, so two things differ from this page:
 
-- Its light chip text (`#1E8E3E`, `#D93025`, `#B06000`, `#1A73E8`) is 3.7:1 to 4.3:1 on its chip fills, below 4.5:1 for 12px text. The tokens keep the hues and darken the text.
-- `Pending` is warning on the guest page but info on the migrations page. This page makes it warning everywhere.
+- It shows a phase as a coloured chip, without the shape.
+- It uses the old token names. The old-to-new table is in [0005](adr/0005-azure-and-citron.md); the console moves over in one change of its own.
