@@ -1,0 +1,14 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Doc } from '../lib/blocks.jsx';
+
+export const files = import.meta.glob('../../docs/adr/*.md', { query: '?raw', import: 'default', eager: true });
+
+<Meta title="Foundations/Decisions" />
+
+# Decisions
+
+Newest first. The files are in `docs/adr/`.
+
+{Object.keys(files).sort().reverse().map((f) => (
+  <Doc key={f} source={files[f].replace(/^## /gm, '#### ').replace(/^# /m, '## ')} from="docs/adr" />
+))}

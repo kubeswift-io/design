@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Doc, Logos } from '../lib/blocks.jsx';
+import logos from '../../assets/logos/README.md?raw';
+import motifs from '../../assets/motifs/README.md?raw';
+
+<Meta title="Foundations/Logo and motifs" />
+
+<Doc source={logos} from="assets/logos" />
+
+<Logos
+  files={[
+    ['logos/kubeswift-horizontal-light.svg', 'bg'],
+    ['logos/kubeswift-horizontal-dark.svg', 'slate-950'],
+    ['logos/kubeswift-horizontal-field.svg', 'azure'],
+    ['logos/kubeswift-stacked-light.svg', 'bg'],
+    ['logos/kubeswift-stacked-dark.svg', 'slate-950'],
+    ['logos/kubeswift-stacked-field.svg', 'azure'],
+    ['logos/kubeswift-icon.svg', 'bg'],
+    ['logos/kubeswift-mark-azure.svg', 'bg'],
+    ['logos/kubeswift-mark-citron.svg', 'azure'],
+  ]}
+/>
+
+<Doc source={motifs} from="assets/motifs" />
+
+<Logos
+  files={[
+    ['motifs/chevron.svg', 'azure'],
+    ['motifs/chevron-stream.svg', 'azure'],
+    ['motifs/hexagon-outline.svg', 'azure'],
+    ['motifs/chevron-azure.svg', 'bg'],
+    ['motifs/chevron-stream-azure.svg', 'bg'],
+  ]}
+/>

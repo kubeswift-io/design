@@ -1,0 +1,280 @@
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+  <div
+    style="flex: 999 1 520px; min-width: 0; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px"
+  >
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+      <h1 style="margin: 0; font-size: 30px; line-height: 1.18; letter-spacing: -0.025em; font-weight: 700">Fleet</h1>
+      <span style="color: var(--muted); font-size: 14px; flex: 1 1 200px">50 VMs, live</span
+      ><a class="ks-btn ks-btn--primary" href="./?path=/story/pages-console--new-vm" target="_top"
+        ><svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          style="flex: none"
+        >
+          <path d="M5 12h14"></path>
+          <path d="M12 5v14"></path></svg
+        >New VM</a
+      >
+    </div>
+    <div class="ks-alert ks-tone-warning">
+      <span class="ks-alert__title">edge-ams did not answer</span
+      ><span class="ks-alert__body"
+        >Its VMs are unknown, not absent. Counts and lists below leave them out. Retrying every 10 seconds.</span
+      >
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div class="ks-field" style="flex: 1 1 200px">
+        <label class="ks-label" for="q">Find</label
+        ><input class="ks-input" id="q" placeholder="Name, node or address" />
+      </div>
+      <div class="ks-field" style="flex: 0 1 150px">
+        <label class="ks-label" for="p">Phase</label
+        ><select class="ks-select" id="p">
+          <option>Any</option>
+        </select>
+      </div>
+      <div class="ks-field" style="flex: 0 1 150px">
+        <label class="ks-label" for="n">Namespace</label
+        ><select class="ks-select" id="n">
+          <option>All</option>
+        </select>
+      </div>
+    </div>
+    <div class="ks-table-wrap" style="">
+      <table class="ks-table">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 32%">Name</th>
+            <th scope="col" style="width: 27%">Phase</th>
+            <th scope="col" style="width: 22%">Cluster</th>
+            <th scope="col" style="width: 19%">Node</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">edge-gw-01</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Running</span></td>
+            <td class="ks-mono" style="">ams-prod</td>
+            <td class="ks-mono" style="">node-a</td>
+          </tr>
+          <tr class="on">
+            <th scope="row">db-primary</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Running</span></td>
+            <td class="ks-mono" style="">ams-prod</td>
+            <td class="ks-mono" style="">node-b</td>
+          </tr>
+          <tr>
+            <th scope="row">web-pool-0</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Running</span></td>
+            <td class="ks-mono" style="">ams-prod</td>
+            <td class="ks-mono" style="">node-a</td>
+          </tr>
+          <tr>
+            <th scope="row">web-pool-1</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Running</span></td>
+            <td class="ks-mono" style="">ams-prod</td>
+            <td class="ks-mono" style="">node-c</td>
+          </tr>
+          <tr>
+            <th scope="row">web-pool-2</th>
+            <td class="" style=""><span class="ks-status ks-tone-warning">Scheduling</span></td>
+            <td class="ks-mono" style="">ams-prod</td>
+            <td class="ks-mono" style="">none</td>
+          </tr>
+          <tr>
+            <th scope="row">batch-07</th>
+            <td class="" style=""><span class="ks-status ks-tone-idle">Stopped</span></td>
+            <td class="ks-mono" style="">rtm-prod</td>
+            <td class="ks-mono" style="">none</td>
+          </tr>
+          <tr>
+            <th scope="row">legacy-erp</th>
+            <td class="" style=""><span class="ks-status ks-tone-error">Failed</span></td>
+            <td class="ks-mono" style="">rtm-prod</td>
+            <td class="ks-mono" style="">node-d</td>
+          </tr>
+          <tr>
+            <th scope="row">ci-runner-3</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Running</span></td>
+            <td class="ks-mono" style="">rtm-prod</td>
+            <td class="ks-mono" style="">node-e</td>
+          </tr>
+          <tr>
+            <th scope="row">gpu-train-1</th>
+            <td class="" style=""><span class="ks-status ks-tone-warning">Pending</span></td>
+            <td class="ks-mono" style="">lab</td>
+            <td class="ks-mono" style="">none</td>
+          </tr>
+          <tr>
+            <th scope="row">win-build-1</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Running</span></td>
+            <td class="ks-mono" style="">lab</td>
+            <td class="ks-mono" style="">lab-2</td>
+          </tr>
+          <tr>
+            <th scope="row">cache-03</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Running</span></td>
+            <td class="ks-mono" style="">lab</td>
+            <td class="ks-mono" style="">lab-2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <span style="font-size: 14px; color: var(--muted)">First 11 of 50</span>
+  </div>
+  <aside
+    aria-label="db-primary"
+    style="
+      flex: 1 1 440px;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 28px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+    "
+  >
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 class="ks-h3">db-primary</h2>
+        <span style="font: 400 13px/1.5 var(--font-mono); color: var(--muted)">ams-prod / databases</span>
+      </div>
+      <button type="button" class="ks-btn ks-btn--ghost" aria-label="Close" style="padding: 0 10px">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          style="flex: none"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <button type="button" class="ks-btn ks-btn--primary">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          style="flex: none"
+        >
+          <polyline points="4 17 10 11 4 5"></polyline>
+          <line x1="12" x2="20" y1="19" y2="19"></line></svg
+        >Open console</button
+      ><button type="button" class="ks-btn ks-btn--secondary">Migrate</button
+      ><button type="button" class="ks-btn ks-btn--secondary">Stop</button
+      ><button
+        type="button"
+        class="ks-btn ks-btn--ghost"
+        aria-label="More: snapshot, clone, delete"
+        style="padding: 0 10px"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          style="flex: none"
+        >
+          <circle cx="12" cy="12" r="1"></circle>
+          <circle cx="19" cy="12" r="1"></circle>
+          <circle cx="5" cy="12" r="1"></circle>
+        </svg>
+      </button>
+    </div>
+    <div class="ks-tabs" role="tablist" aria-label="db-primary">
+      <button class="ks-tab" role="tab" type="button" aria-selected="true">Overview</button
+      ><button class="ks-tab" role="tab" type="button" aria-selected="false">Events</button
+      ><button class="ks-tab" role="tab" type="button" aria-selected="false">Network</button
+      ><button class="ks-tab" role="tab" type="button" aria-selected="false">YAML</button>
+    </div>
+    <dl class="ks-kv">
+      <dt>Phase</dt>
+      <dd style="font-family: var(--font-sans)"><span class="ks-status ks-tone-ready">Running</span></dd>
+      <dt>Node</dt>
+      <dd>node-b</dd>
+      <dt>Address</dt>
+      <dd>192.0.2.41</dd>
+      <dt>Class</dt>
+      <dd>db-large</dd>
+      <dt>Boot source</dt>
+      <dd>ubuntu-noble</dd>
+      <dt>Hypervisor</dt>
+      <dd>cloud-hypervisor</dd>
+    </dl>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+      <div class="ks-card ks-card--inset" style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 14px; color: var(--muted)">CPU <b style="color: var(--ink)">3.1 cores</b></span
+        ><svg
+          viewBox="0 0 180 40"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          style="width: 100%; height: 40px; display: block"
+        >
+          <polyline
+            points="0,28 20,24 40,26 60,16 80,20 100,12 120,17 140,9 160,13 180,10"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="2"
+            vector-effect="non-scaling-stroke"
+          ></polyline>
+        </svg>
+      </div>
+      <div class="ks-card ks-card--inset" style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 14px; color: var(--muted)">Memory <b style="color: var(--ink)">27 GiB</b></span
+        ><svg
+          viewBox="0 0 180 40"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          style="width: 100%; height: 40px; display: block"
+        >
+          <polyline
+            points="0,22 20,21 40,20 60,19 80,18 100,18 120,15 140,15 160,14 180,14"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="2"
+            vector-effect="non-scaling-stroke"
+          ></polyline>
+        </svg>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span class="ks-label">Migration under way</span>
+      <ol class="ks-phases ks-phases--compact" aria-label="Migration phases">
+        <li class="ks-phase" data-state="done">Validating</li>
+        <li class="ks-phase" data-state="done">Preparing</li>
+        <li class="ks-phase" data-state="current" aria-current="step">StopAndCopy</li>
+        <li class="ks-phase">Resuming</li>
+        <li class="ks-phase">Completed</li>
+      </ol>
+      <span style="font-size: 14px; color: var(--muted)">To node-c, live. Transfer 64%.</span>
+    </div>
+  </aside>
+</div>

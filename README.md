@@ -2,7 +2,7 @@
 
 The design system for [KubeSwift](https://github.com/kubeswift-io), Kubernetes-native VM orchestration on Cloud Hypervisor: tokens, logos, fonts, console components, diagram rules, slide components, an editable PowerPoint diagram kit and a talk template.
 
-Open [`index.html`](index.html) from a checkout to see the logos and every component in light and dark.
+Run `npm install && npm run storybook` to browse the system: foundations, every component with controls, and the planned console screens. Without Node, open [`index.html`](index.html) from a checkout to see the logos and every component in light and dark.
 
 ## Contents
 
@@ -20,6 +20,7 @@ Open [`index.html`](index.html) from a checkout to see the logos and every compo
 | [`assets/motifs/`](assets/motifs/) | Chevron, chevron stream, title-slide hexagon, blueprint grid. |
 | [`fonts/`](fonts/) | Space Grotesk, IBM Plex Mono and Architects Daughter as WOFF2, with their OFL licences. |
 | [`components/`](components/) | Console and slide components: `bundle.css`, plus a preview and guidelines per component. |
+| [`stories/`](stories/) | The Storybook: one story file per component, the foundations pages and the planned console screens. |
 | [`kits/pptx/`](kits/pptx/) | The PowerPoint talk template and diagram kit, light and dark, and their generators. |
 
 ## Using it
@@ -42,10 +43,12 @@ npm install
 npm run build   # tokens.json -> tokens.css
 npm run check   # tokens.css is current, every hex colour is a token, every contrast pair holds
 npm run kit     # regenerate the PowerPoint kit and talk template
+npm run storybook        # the Storybook, on port 6006
+npm run build-storybook  # the same as a static site, in dist/storybook
 npm run export  # write the files of the Claude design system to dist/
 ```
 
-Read [AGENTS.md](AGENTS.md) before changing anything. CI runs `npm run check` and `npm run kit` on every pull request.
+Read [AGENTS.md](AGENTS.md) before changing anything. CI runs `npm run check`, `npm run kit` and `npm run build-storybook` on every pull request.
 
 ## Licence
 

@@ -22,3 +22,5 @@ jobs:
         run: npm run check
       - name: kit regenerates without errors
         run: npm run kit
+      - name: Storybook builds
+        run: npm run build-storybook

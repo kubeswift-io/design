@@ -1,0 +1,52 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started" />
+
+# Getting started
+
+The components are plain CSS classes, so they work in Angular, in static pages and in any other framework. There is no JavaScript to install.
+
+## On a page
+
+```html
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+
+<main class="ks">
+  <button class="ks-btn ks-btn--primary" type="button">Create guest</button>
+  <span class="ks-status ks-tone-ready">Running</span>
+</main>
+```
+
+Put `class="ks"` on the page or region that uses the components. Keep `fonts/` next to `tokens/`, because `tokens.css` loads the fonts from there.
+
+## Themes
+
+Colours follow the system setting. To fix a theme, set `data-theme="light"` or `data-theme="dark"` on the root element or on any region.
+
+## In your own styles
+
+Use the role tokens, not the brand colours or the slate ramp:
+
+```css
+.panel {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+```
+
+## In the console
+
+[kubeswift-ui](https://github.com/kubeswift-io/kubeswift-ui) keeps its own copy of the tokens and fonts. `scripts/sync-design.sh` in that repository copies them from a checkout of this one. Token names changed in version 0.2.0: read [decision 0005](./?path=/docs/foundations-decisions--docs) before a first sync.
+
+## Changing the system
+
+```sh
+npm install
+npm run storybook   # this site, on port 6006
+npm run build       # tokens.json to tokens.css
+npm run check       # generated files, colours and contrast
+```
+
+Change values in `tokens/tokens.json` only. The rules are in `AGENTS.md`.

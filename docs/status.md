@@ -42,7 +42,4 @@ Kinds without a phase (`SwiftGuestPool`, `Cluster`, the policies and storage loc
 
 ## The console today
 
-The console ([kubeswift-ui](https://github.com/kubeswift-io/kubeswift-ui)) carries its own copy of the tokens and maps every phase once, in `src/styles.scss`, as this page does. Its copy is from before version 0.2.0, so two things differ from this page:
-
-- It shows a phase as a coloured chip, without the shape.
-- It uses the old token names. The old-to-new table is in [0005](adr/0005-azure-and-citron.md); the console moves over in one change of its own.
+The console ([kubeswift-ui](https://github.com/kubeswift-io/kubeswift-ui)) carries its own copy of the tokens and maps every phase once, in `src/styles.scss`, as this page does. It differs from this page in one way: a phase is a coloured chip, without the shape. Console versions that carry the tokens from before 0.2.0 also use the old colours and token names; the old-to-new table is in [0005](adr/0005-azure-and-citron.md).
