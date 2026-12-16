@@ -1,0 +1,189 @@
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+  <form
+    style="
+      flex: 3 1 520px;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 28px 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      gap: 32px;
+    "
+  >
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+      <h1 style="margin: 0; font-size: 30px; line-height: 1.18; letter-spacing: -0.025em; font-weight: 700">New VM</h1>
+      <span style="color: var(--muted); font-size: 14px; flex: 1 1 200px">Creates a SwiftGuest</span>
+    </div>
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+      <legend class="ks-h3" style="padding: 0 0 14px">Where</legend>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div class="ks-field" style="flex: 1 1 220px">
+          <label class="ks-label" for="c">Cluster</label
+          ><select class="ks-select" id="c">
+            <option>ams-prod</option>
+          </select>
+        </div>
+        <div class="ks-field" style="flex: 1 1 220px">
+          <label class="ks-label" for="ns">Namespace</label
+          ><select class="ks-select" id="ns">
+            <option>web</option>
+          </select>
+        </div>
+        <div class="ks-field" style="flex: 1 1 220px">
+          <label class="ks-label" for="nm">Name</label
+          ><input class="ks-input ks-input--mono" id="nm" value="web-02" /><span class="ks-field__hint"
+            >Lowercase letters, numbers and hyphens.</span
+          >
+        </div>
+      </div>
+    </fieldset>
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+      <legend class="ks-h3" style="padding: 0 0 14px">Boot source</legend>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <label
+          style="
+            flex: 1 1 150px;
+            display: flex;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1px solid var(--accent-line);
+            border-radius: var(--radius-base);
+            background: var(--accent-soft);
+            font-size: 14px;
+            cursor: pointer;
+          "
+          ><input
+            type="radio"
+            name="boot"
+            checked="checked"
+            style="accent-color: var(--accent); margin: 3px 0 0"
+          /><span style="display: flex; flex-direction: column"
+            ><b style="font-weight: 600">Image</b><span style="color: var(--sub)">Boot a disk image</span></span
+          ></label
+        ><label
+          style="
+            flex: 1 1 150px;
+            display: flex;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-base);
+            background: var(--surface);
+            font-size: 14px;
+            cursor: pointer;
+          "
+          ><input type="radio" name="boot" style="accent-color: var(--accent); margin: 3px 0 0" /><span
+            style="display: flex; flex-direction: column"
+            ><b style="font-weight: 600">Kernel</b><span style="color: var(--sub)">Boot a kernel directly</span></span
+          ></label
+        ><label
+          style="
+            flex: 1 1 150px;
+            display: flex;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-base);
+            background: var(--surface);
+            font-size: 14px;
+            cursor: pointer;
+          "
+          ><input type="radio" name="boot" style="accent-color: var(--accent); margin: 3px 0 0" /><span
+            style="display: flex; flex-direction: column"
+            ><b style="font-weight: 600">Clone</b><span style="color: var(--sub)">Start from a snapshot</span></span
+          ></label
+        >
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div class="ks-field" style="flex: 1 1 220px">
+          <label class="ks-label" for="im">SwiftImage</label
+          ><select class="ks-select" id="im">
+            <option>ubuntu-noble</option></select
+          ><span class="ks-field__hint">Ready in this namespace.</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+      <legend class="ks-h3" style="padding: 0 0 14px">Size and behaviour</legend>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div class="ks-field" style="flex: 1 1 220px">
+          <label class="ks-label" for="gc">Guest class</label
+          ><select class="ks-select" id="gc">
+            <option>web-small</option></select
+          ><span class="ks-field__hint">Sets CPU, memory and disk.</span>
+        </div>
+        <div class="ks-field" style="flex: 1 1 220px">
+          <label class="ks-label" for="rp">Run policy</label
+          ><select class="ks-select" id="rp">
+            <option>Running</option></select
+          ><span class="ks-field__hint">Starts now and stays on.</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div class="ks-field" style="flex: 1 1 220px">
+          <label class="ks-label" for="sp">Seed profile</label
+          ><select class="ks-select" id="sp">
+            <option>minimal</option></select
+          ><span class="ks-field__hint">Optional. First-boot user and keys.</span>
+        </div>
+        <div class="ks-field" style="flex: 1 1 220px">
+          <label class="ks-label" for="np">Node</label
+          ><select class="ks-select" id="np">
+            <option>Scheduler chooses</option></select
+          ><span class="ks-field__hint">Optional. Pins the guest to one node.</span>
+        </div>
+      </div>
+    </fieldset>
+    <details style="border-top: 1px solid var(--line); padding-top: 16px">
+      <summary style="font-weight: 600; font-size: 14px; cursor: pointer">
+        GPU, operating system and service ports
+      </summary>
+    </details>
+    <div style="display: flex; gap: 12px">
+      <button type="button" class="ks-btn ks-btn--primary">Create VM</button
+      ><button type="button" class="ks-btn ks-btn--ghost">Cancel</button>
+    </div>
+  </form>
+  <aside
+    aria-label="Manifest"
+    style="
+      flex: 2 1 380px;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: var(--side);
+      border-left: 1px solid var(--line);
+    "
+  >
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <h2 class="ks-h3">Manifest</h2>
+      <div style="display: flex; gap: 8px">
+        <button type="button" class="ks-btn ks-btn--ghost">Edit YAML</button
+        ><button type="button" class="ks-btn ks-btn--secondary">Copy</button>
+      </div>
+    </div>
+    <div class="ks-terminal">
+      <div class="ks-terminal__bar">web-02.yaml</div>
+      <pre><span style="color:var(--code-name)">apiVersion:</span> swift.kubeswift.io/v1alpha1
+<span style="color:var(--code-name)">kind:</span> SwiftGuest
+<span style="color:var(--code-name)">metadata:</span>
+  <span style="color:var(--code-name)">name:</span> web-02
+  <span style="color:var(--code-name)">namespace:</span> web
+<span style="color:var(--code-name)">spec:</span>
+  <span style="color:var(--code-name)">imageRef:</span>
+    <span style="color:var(--code-name)">name:</span> ubuntu-noble
+  <span style="color:var(--code-name)">guestClassRef:</span>
+    <span style="color:var(--code-name)">name:</span> web-small
+  <span style="color:var(--code-name)">seedProfileRef:</span>
+    <span style="color:var(--code-name)">name:</span> minimal
+  <span style="color:var(--code-name)">runPolicy:</span> <span style="color:var(--code-key)">Running</span></pre>
+    </div>
+    <span style="font-size: 14px; color: var(--sub)"
+      >Follows the form as you fill it in. Copy it into Git, or create the VM here.</span
+    >
+  </aside>
+</div>

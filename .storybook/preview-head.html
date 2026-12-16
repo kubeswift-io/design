@@ -1,0 +1,7 @@
+<script>
+  // Set the theme before the bundle loads, so a page opened in dark never paints light first.
+  (function () {
+    var m = /[?&]globals=[^&]*theme:(dark|light)/.exec(decodeURIComponent(location.search));
+    document.documentElement.setAttribute('data-theme', m ? m[1] : 'light');
+  })();
+</script>

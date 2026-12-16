@@ -1,0 +1,38 @@
+/* Layout of the planned console screens. Everything else on them is a component or a token. */
+.page-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-base);
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+.ks a.page-nav {
+  color: var(--sub);
+  text-decoration: none;
+}
+.ks a.page-nav[aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+.ks-table th[scope='row'] {
+  background: none;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 500;
+  border-top: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.ks-table tbody tr:first-child td,
+.ks-table tbody tr:first-child th {
+  border-top: 0;
+}
+.ks-table tbody tr.on th,
+.ks-table tbody tr.on td {
+  background: var(--accent-soft);
+}

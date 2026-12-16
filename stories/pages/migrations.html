@@ -1,0 +1,114 @@
+<div style="padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+    <h1 style="margin: 0; font-size: 30px; line-height: 1.18; letter-spacing: -0.025em; font-weight: 700">
+      Migrations
+    </h1>
+    <span style="color: var(--muted); font-size: 14px; flex: 1 1 200px">2 under way, 46 finished</span>
+  </div>
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+      <h2 class="ks-h3">Under way</h2>
+    </div>
+    <div class="ks-card" style="display: flex; flex-direction: column; gap: 16px; padding: 20px 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px">
+        <span class="ks-h3">db-primary</span
+        ><span style="font: 400 13px/1.65 var(--font-mono); color: var(--sub); flex: 1 1 200px">node-b to node-c</span
+        ><span style="font-size: 14px; color: var(--muted)">ams-prod, live</span>
+      </div>
+      <ol class="ks-phases" aria-label="Migration phases">
+        <li class="ks-phase" data-state="done">Validating</li>
+        <li class="ks-phase" data-state="done">Preparing</li>
+        <li class="ks-phase" data-state="current" aria-current="step">StopAndCopy</li>
+        <li class="ks-phase">Resuming</li>
+        <li class="ks-phase">Completed</li>
+      </ol>
+      <span style="font-size: 14px; color: var(--sub)"
+        >Transfer 64%. The guest keeps running on node-b until the copy is complete.</span
+      >
+    </div>
+    <div class="ks-card" style="display: flex; flex-direction: column; gap: 16px; padding: 20px 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px">
+        <span class="ks-h3">ci-runner-3</span
+        ><span style="font: 400 13px/1.65 var(--font-mono); color: var(--sub); flex: 1 1 200px">node-e to node-d</span
+        ><span style="font-size: 14px; color: var(--muted)">rtm-prod, offline</span>
+      </div>
+      <ol class="ks-phases" aria-label="Migration phases">
+        <li class="ks-phase" data-state="done">Validating</li>
+        <li class="ks-phase" data-state="current" aria-current="step">Preparing</li>
+        <li class="ks-phase">StopAndCopy</li>
+        <li class="ks-phase">Resuming</li>
+        <li class="ks-phase">Completed</li>
+      </ol>
+      <span style="font-size: 14px; color: var(--sub)"
+        >The guest stops when the copy starts, and starts again on node-d.</span
+      >
+    </div>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+      <h2 class="ks-h3">Finished</h2>
+    </div>
+    <div class="ks-table-wrap" style="">
+      <table class="ks-table">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 18%">Guest</th>
+            <th scope="col" style="width: 15%">Phase</th>
+            <th scope="col" style="width: 14%">Cluster</th>
+            <th scope="col" style="width: 22%">Route</th>
+            <th scope="col" style="width: 10%">Mode</th>
+            <th scope="col" style="width: 10%; text-align: right">Downtime</th>
+            <th scope="col" style="width: 11%; text-align: right">Finished</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">web-pool-1</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Completed</span></td>
+            <td class="ks-mono" style="">ams-prod</td>
+            <td class="ks-mono" style="">node-a to node-c</td>
+            <td class="ks-mono" style="">live</td>
+            <td class="" style="text-align: right">180 ms</td>
+            <td class="" style="text-align: right">11:42</td>
+          </tr>
+          <tr>
+            <th scope="row">cache-03</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Completed</span></td>
+            <td class="ks-mono" style="">lab</td>
+            <td class="ks-mono" style="">lab-1 to lab-2</td>
+            <td class="ks-mono" style="">live</td>
+            <td class="" style="text-align: right">210 ms</td>
+            <td class="" style="text-align: right">10:05</td>
+          </tr>
+          <tr>
+            <th scope="row">win-build-1</th>
+            <td class="" style=""><span class="ks-status ks-tone-error">Failed</span></td>
+            <td class="ks-mono" style="">lab</td>
+            <td class="ks-mono" style="">lab-2 to lab-1</td>
+            <td class="ks-mono" style="">live</td>
+            <td class="" style="text-align: right">none</td>
+            <td class="" style="text-align: right">09:31</td>
+          </tr>
+          <tr>
+            <th scope="row">batch-07</th>
+            <td class="" style=""><span class="ks-status ks-tone-idle">Cancelled</span></td>
+            <td class="ks-mono" style="">rtm-prod</td>
+            <td class="ks-mono" style="">node-d to node-e</td>
+            <td class="ks-mono" style="">offline</td>
+            <td class="" style="text-align: right">none</td>
+            <td class="" style="text-align: right">Yesterday</td>
+          </tr>
+          <tr>
+            <th scope="row">edge-gw-01</th>
+            <td class="" style=""><span class="ks-status ks-tone-ready">Completed</span></td>
+            <td class="ks-mono" style="">ams-prod</td>
+            <td class="ks-mono" style="">node-c to node-a</td>
+            <td class="ks-mono" style="">live</td>
+            <td class="" style="text-align: right">195 ms</td>
+            <td class="" style="text-align: right">Yesterday</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

@@ -6,8 +6,8 @@ import path from 'node:path';
 import { ROOT, loadTokens, allHex } from './lib/tokens.mjs';
 
 const allowed = allHex(loadTokens());
-const SCAN = ['components', 'assets', 'kits', 'index.html'];
-const EXT = new Set(['.css', '.html', '.svg', '.mjs', '.cjs', '.js']);
+const SCAN = ['components', 'assets', 'kits', 'stories', '.storybook', 'index.html'];
+const EXT = new Set(['.css', '.html', '.svg', '.mjs', '.cjs', '.js', '.jsx', '.mdx']);
 const HEX = /#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g;
 
 function* walk(p) {

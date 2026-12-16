@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Colors, Contrast } from '../lib/blocks.jsx';
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Paint with the role tokens. The brand colours and the slate ramp are what the roles are made from, and components never name them. The chips follow the theme in the toolbar.
+
+## Roles
+
+<Colors set="role" />
+
+## Badge fills
+
+<Colors set="badge" />
+
+## Brand
+
+<Colors set="brand" />
+
+## Slate
+
+<Colors set="ramp" />
+
+## Contrast
+
+Every pair the components use, measured from the token values. Text holds 4.5:1; borders, focus rings and status shapes hold 3:1. `npm run check` fails when a pair drops under its floor.
+
+<Contrast />
